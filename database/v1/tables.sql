@@ -594,6 +594,15 @@ CREATE TABLE IF NOT EXISTS "bioschemas_draft_study__schema_additional_property" 
   FOREIGN KEY ("iri") REFERENCES "bioschemas_draft_study" ("iri")
 );
 CREATE INDEX IF NOT EXISTS "bioschemas_draft_study__schema_additional_property__record" ON "bioschemas_draft_study__schema_additional_property" ("record");
+CREATE TABLE IF NOT EXISTS "bioschemas_draft_study__schema_contributor" (
+  "record" TEXT NOT NULL,
+  "iri" TEXT NOT NULL,
+  "value" TEXT NOT NULL,
+  "term" TEXT NOT NULL,
+  PRIMARY KEY ("iri", "value", "term"),
+  FOREIGN KEY ("iri") REFERENCES "bioschemas_draft_study" ("iri")
+);
+CREATE INDEX IF NOT EXISTS "bioschemas_draft_study__schema_contributor__record" ON "bioschemas_draft_study__schema_contributor" ("record");
 CREATE TABLE IF NOT EXISTS "bioschemas_draft_study__schema_creator" (
   "record" TEXT NOT NULL,
   "iri" TEXT NOT NULL,
@@ -2540,6 +2549,15 @@ CREATE TABLE IF NOT EXISTS "schema_software_application__schema_operating_system
   FOREIGN KEY ("iri") REFERENCES "schema_software_application" ("iri")
 );
 CREATE INDEX IF NOT EXISTS "schema_software_application__schema_operating_system__record" ON "schema_software_application__schema_operating_system" ("record");
+CREATE TABLE IF NOT EXISTS "schema_software_application__schema_potential_action" (
+  "record" TEXT NOT NULL,
+  "iri" TEXT NOT NULL,
+  "value" TEXT NOT NULL,
+  "term" TEXT NOT NULL,
+  PRIMARY KEY ("iri", "value", "term"),
+  FOREIGN KEY ("iri") REFERENCES "schema_software_application" ("iri")
+);
+CREATE INDEX IF NOT EXISTS "schema_software_application__schema_potential_action__record" ON "schema_software_application__schema_potential_action" ("record");
 CREATE TABLE IF NOT EXISTS "schema_software_application__schema_programming_language" (
   "record" TEXT NOT NULL,
   "iri" TEXT NOT NULL,

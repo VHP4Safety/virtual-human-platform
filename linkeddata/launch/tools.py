@@ -9,6 +9,7 @@ from linkeddata.parsers import QUESTIONS, licence, link, present, publication, s
 PLACEHOLDER_LOGO = "https://github.com/VHP4Safety/ui-design/blob/main/static/images/logo.png"
 LOGOS = "https://raw.githubusercontent.com/VHP4Safety/cloud/main/docs/service/"
 VHP4SAFETY = "organizations/vhp4safety"
+MCP = "https://modelcontextprotocol.io/"
 
 
 def pairs(entry) -> list[tuple[str, str]]:
@@ -100,6 +101,9 @@ def parse(contents: dict[str, bytes]) -> list[dict]:
                 downloads.append(web_link(address))
         if downloads:
             row["downloadUrl"] = downloads
+        mcp = detail.get("mcp") if isinstance(detail.get("mcp"), dict) else {}
+        if present(mcp.get("URL")) and str(mcp["URL"]).strip().startswith(("http://", "https://")):
+            row["potentialAction"] = [{"@type": "ConsumeAction", "name": "MCP server", "target": link(mcp["URL"].strip()), "additionalType": link(MCP)}]
         # A readiness level is written as TRL 4, TRL4, "TRL 8 - <meaning>" or a number.
         if present(instance.get("TRL")):
             level = re.match(r"(?:TRL[\s-]*)?([1-9])\b", str(instance["TRL"]).strip(), re.IGNORECASE)

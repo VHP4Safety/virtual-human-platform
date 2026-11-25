@@ -14,6 +14,7 @@ profile:Study a sh:NodeShape ;
     sh:name "Case study" ;
     sh:property profile:Study-studySubject,
         profile:Study-abstract,
+        profile:Study-contributor,
         profile:Study-creator,
         profile:Study-description,
         profile:Study-hasPart,
@@ -330,6 +331,16 @@ profile:Study-abstract a sh:PropertyShape ;
     sh:name "Introduction to the questions" ;
     sh:order 5 ;
     sh:path schema:abstract .
+
+profile:Study-contributor a sh:PropertyShape ;
+    sh:description "The people who changed the case study in its repository or on the platform. Kept in the data, not shown on the page." ;
+    sh:group profile:group-about-the-case-study ;
+    sh:name "Contributors" ;
+    sh:or ( [ rdfs:label "Person" ;
+                sh:class schema:Person ] [ rdfs:label "Organisation" ;
+                sh:class schema:Organization ] ) ;
+    sh:order 1 ;
+    sh:path schema:contributor .
 
 profile:Study-creator a sh:PropertyShape ;
     sh:description "The people and organisations who wrote the case study (creator in Bioschemas). Kept in the data, not shown on the page." ;

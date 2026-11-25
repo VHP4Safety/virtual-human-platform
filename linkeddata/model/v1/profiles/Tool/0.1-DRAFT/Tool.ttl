@@ -1,0 +1,52 @@
+# The shapes of the profile https://platform.vhp4safety.nl/profiles/Tool/0.1-DRAFT.
+@prefix profile: <https://platform.vhp4safety.nl/profiles/Tool/0.1-DRAFT#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+profile:SoftwareApplication a sh:NodeShape ;
+    rdfs:label "Tool" ;
+    sh:name "Tool" ;
+    sh:property profile:SoftwareApplication-potentialAction ;
+    sh:targetClass schema:SoftwareApplication .
+
+profile:SoftwareApplication-potentialAction a sh:PropertyShape ;
+    sh:class schema:ConsumeAction ;
+    sh:description "An MCP server of the tool, for AI agents." ;
+    sh:name "MCP servers" ;
+    sh:node profile:ConsumeAction ;
+    sh:order 50 ;
+    sh:path schema:potentialAction .
+
+profile:ConsumeAction a sh:NodeShape ;
+    rdfs:label "MCP server" ;
+    sh:name "MCP server" ;
+    sh:property profile:ConsumeAction-additionalType,
+        profile:ConsumeAction-name,
+        profile:ConsumeAction-target .
+
+profile:ConsumeAction-target a sh:PropertyShape ;
+    sh:description "The URL of the MCP server." ;
+    sh:maxCount 1 ;
+    sh:message "One address needed." ;
+    sh:minCount 1 ;
+    sh:name "Address" ;
+    sh:nodeKind sh:IRI ;
+    sh:order 1 ;
+    sh:path schema:target .
+
+profile:ConsumeAction-name a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:name "Name" ;
+    sh:order 2 ;
+    sh:path schema:name .
+
+profile:ConsumeAction-additionalType a sh:PropertyShape ;
+    sh:description "The Model Context Protocol." ;
+    sh:in ( <https://modelcontextprotocol.io/> ) ;
+    sh:maxCount 1 ;
+    sh:name "Protocol" ;
+    sh:order 3 ;
+    sh:path schema:additionalType .

@@ -72,3 +72,12 @@ def test_imports(monkeypatch, tmp_path):
         assert db.get(Source, "tools").fetched_at
         assert (BASE + "tools/x", str(SDO.description)) in [(note.iri, note.field) for note in db.scalars(select(Note))]
     assert documents.stored_values(found, BASE + "tools/x", "keywords") == ["Other"]
+
+
+def test_tool_mcp():
+    """Read the MCP server of a tool from the cloud catalogue, and skip an empty one."""
+    from linkeddata.launch import tools
+    index = json.dumps({"x": {"id": "x", "service": "X"}}).encode()
+    rows = tools.parse({"tools": index, "x": json.dumps({"mcp": {"URL": "https://x.org/mcp"}}).encode()})
+    assert rows[0]["potentialAction"] == [{"@type": "ConsumeAction", "name": "MCP server", "target": {"@id": "https://x.org/mcp"}, "additionalType": {"@id": tools.MCP}}]
+    assert "potentialAction" not in tools.parse({"tools": index, "x": json.dumps({"mcp": {"URL": ""}}).encode()})[0]

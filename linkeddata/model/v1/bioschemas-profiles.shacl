@@ -691,6 +691,7 @@ pbpk:SUVAnalysis a rdfs:Class ;
     rdfs:label "Case study" ;
     sh:name "Case study" ;
     sh:property <https://platform.vhp4safety.nl/profiles/CaseStudy/0.1-DRAFT#Study-abstract>,
+        <https://platform.vhp4safety.nl/profiles/CaseStudy/0.1-DRAFT#Study-contributor>,
         <https://platform.vhp4safety.nl/profiles/CaseStudy/0.1-DRAFT#Study-creator>,
         <https://platform.vhp4safety.nl/profiles/CaseStudy/0.1-DRAFT#Study-description>,
         <https://platform.vhp4safety.nl/profiles/CaseStudy/0.1-DRAFT#Study-hasPart>,
@@ -780,6 +781,12 @@ pbpk:SUVAnalysis a rdfs:Class ;
         <https://platform.vhp4safety.nl/profiles/Term/0.1-DRAFT#DefinedTerm-glossaryTable>,
         <https://platform.vhp4safety.nl/profiles/Term/0.1-DRAFT#DefinedTerm-isDefinedBy> ;
     sh:targetClass schema:DefinedTerm .
+
+<https://platform.vhp4safety.nl/profiles/Tool/0.1-DRAFT#SoftwareApplication> a sh:NodeShape ;
+    rdfs:label "Tool" ;
+    sh:name "Tool" ;
+    sh:property <https://platform.vhp4safety.nl/profiles/Tool/0.1-DRAFT#SoftwareApplication-potentialAction> ;
+    sh:targetClass schema:SoftwareApplication .
 
 <https://bioschemas.org/profiles/ChemicalSubstance/0.4-RELEASE#alternateName> a sh:PropertyShape ;
     sh:description "An alias for the item." ;
@@ -10545,6 +10552,16 @@ term:glossaryTable a rdf:Property ;
     sh:order 5 ;
     sh:path schema:abstract .
 
+<https://platform.vhp4safety.nl/profiles/CaseStudy/0.1-DRAFT#Study-contributor> a sh:PropertyShape ;
+    sh:description "The people who changed the case study in its repository or on the platform. Kept in the data, not shown on the page." ;
+    sh:group <https://platform.vhp4safety.nl/profiles/CaseStudy/0.1-DRAFT#group-about-the-case-study> ;
+    sh:name "Contributors" ;
+    sh:or ( [ rdfs:label "Person" ;
+                sh:class schema:Person ] [ rdfs:label "Organisation" ;
+                sh:class schema:Organization ] ) ;
+    sh:order 1 ;
+    sh:path schema:contributor .
+
 <https://platform.vhp4safety.nl/profiles/CaseStudy/0.1-DRAFT#Study-creator> a sh:PropertyShape ;
     sh:description "The people and organisations who wrote the case study (creator in Bioschemas). Kept in the data, not shown on the page." ;
     sh:group <https://platform.vhp4safety.nl/profiles/CaseStudy/0.1-DRAFT#group-about-the-case-study> ;
@@ -12320,6 +12337,46 @@ term:glossaryTable a rdf:Property ;
     sh:order 23 ;
     sh:path rdfs:isDefinedBy .
 
+<https://platform.vhp4safety.nl/profiles/Tool/0.1-DRAFT#ConsumeAction> a sh:NodeShape ;
+    rdfs:label "MCP server" ;
+    sh:name "MCP server" ;
+    sh:property <https://platform.vhp4safety.nl/profiles/Tool/0.1-DRAFT#ConsumeAction-additionalType>,
+        <https://platform.vhp4safety.nl/profiles/Tool/0.1-DRAFT#ConsumeAction-name>,
+        <https://platform.vhp4safety.nl/profiles/Tool/0.1-DRAFT#ConsumeAction-target> .
+
+<https://platform.vhp4safety.nl/profiles/Tool/0.1-DRAFT#ConsumeAction-additionalType> a sh:PropertyShape ;
+    sh:description "The Model Context Protocol." ;
+    sh:in ( <https://modelcontextprotocol.io/> ) ;
+    sh:maxCount 1 ;
+    sh:name "Protocol" ;
+    sh:order 3 ;
+    sh:path schema:additionalType .
+
+<https://platform.vhp4safety.nl/profiles/Tool/0.1-DRAFT#ConsumeAction-name> a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:name "Name" ;
+    sh:order 2 ;
+    sh:path schema:name .
+
+<https://platform.vhp4safety.nl/profiles/Tool/0.1-DRAFT#ConsumeAction-target> a sh:PropertyShape ;
+    sh:description "The URL of the MCP server." ;
+    sh:maxCount 1 ;
+    sh:message "One address needed." ;
+    sh:minCount 1 ;
+    sh:name "Address" ;
+    sh:nodeKind sh:IRI ;
+    sh:order 1 ;
+    sh:path schema:target .
+
+<https://platform.vhp4safety.nl/profiles/Tool/0.1-DRAFT#SoftwareApplication-potentialAction> a sh:PropertyShape ;
+    sh:class schema:ConsumeAction ;
+    sh:description "An MCP server of the tool, for AI agents." ;
+    sh:name "MCP servers" ;
+    sh:node <https://platform.vhp4safety.nl/profiles/Tool/0.1-DRAFT#ConsumeAction> ;
+    sh:order 50 ;
+    sh:path schema:potentialAction .
+
 <https://bioschemas.org/profiles/ChemicalSubstance/0.4-RELEASE#group-recommended> a sh:PropertyGroup ;
     rdfs:label "Recommended" ;
     sh:order 2 .
@@ -12956,10 +13013,6 @@ pbpk:notes a rdf:Property ;
         <https://bioschemas.org/profiles/MolecularEntity/0.5-RELEASE#definitions/definedTerm/termCode>,
         <https://bioschemas.org/profiles/MolecularEntity/0.5-RELEASE#definitions/definedTerm/url> .
 
-<https://platform.vhp4safety.nl/profiles/CaseStudy/0.1-DRAFT#group-about-the-case-study> a sh:PropertyGroup ;
-    rdfs:label "About the case study" ;
-    sh:order 1 .
-
 <https://platform.vhp4safety.nl/profiles/PBPKModel/0.1-DRAFT#group-general-model-information> a sh:PropertyGroup ;
     rdfs:label "General Model Information" ;
     sh:order 1 .
@@ -12989,6 +13042,10 @@ pbpk:notes a rdf:Property ;
 <https://bioschemas.org/profiles/Person/0.3-DRAFT#group-optional> a sh:PropertyGroup ;
     rdfs:label "Optional" ;
     sh:order 3 .
+
+<https://platform.vhp4safety.nl/profiles/CaseStudy/0.1-DRAFT#group-about-the-case-study> a sh:PropertyGroup ;
+    rdfs:label "About the case study" ;
+    sh:order 1 .
 
 <https://platform.vhp4safety.nl/profiles/PBPKModel/0.1-DRAFT#group-on-the-platform> a sh:PropertyGroup ;
     rdfs:label "On the platform" ;
