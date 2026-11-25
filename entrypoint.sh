@@ -9,7 +9,8 @@ for name in SECRET_KEY ORCID_CLIENT_ID ORCID_CLIENT_SECRET GITHUB_TOKEN; do
     fi
 done
 
-# The platform does not start on a database of another release
+# Add the tables of a newer release, then refuse to start on a database of another release
+python -m linkeddata migrate || exit 1
 python -m linkeddata check || exit 1
 
 # With PLATFORM_LAUNCH=1, the first start launches the platform: it imports all sources into a new database.

@@ -12,6 +12,7 @@ from linkeddata.profile import RELEASE, download_vocabularies, official_problems
 
 COMMANDS = """
     python -m linkeddata model                  write the tables of the model
+    python -m linkeddata migrate                back up the database and add the tables of a newer release
     python -m linkeddata check                  check the generated files, the vocabularies and the database
                                                 against the release of the model
     python -m linkeddata import                 import the weekly sources into the database
@@ -26,7 +27,7 @@ COMMANDS = """
 
 def main() -> None:
     parser = argparse.ArgumentParser(prog="python -m linkeddata", description=COMMANDS, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=["model", "check", "import", "launch", "export", "push", "backup", "token"])
+    parser.add_argument("command", choices=["model", "migrate", "check", "import", "launch", "export", "push", "backup", "token"])
     parser.add_argument("arguments", nargs="*", help="token: ORCID iD, name and kinds")
     parser.add_argument("--days", type=int, default=tokens.DEFAULT_DAYS, help="days a new token is valid")
     args = parser.parse_args()
@@ -39,6 +40,12 @@ def main() -> None:
         # The tables are made from the shapes, so the shapes are written first.
         print(f"Wrote {write_official()}")
         print(f"Wrote {write_tables()}")
+    elif args.command == "migrate":
+        problems = database.migrate()
+        for problem in problems:
+            print(problem, file=sys.stderr)
+        if problems:
+            sys.exit(1)
     elif args.command == "check":
         problems = download_vocabularies()
         if not problems:

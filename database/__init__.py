@@ -91,6 +91,10 @@ def journal(connection, _record) -> None:
 def backup(keep: int = 14) -> Path:
     """Copy the database to PLATFORM_STATE/backups, keep the latest copies, and return the path."""
     engine()
+    return copied(keep)
+
+
+def copied(keep: int) -> Path:
     folder = STATE_DIR / "backups"
     folder.mkdir(parents=True, exist_ok=True)
     target = folder / f"platform-{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')}.sqlite"
@@ -99,6 +103,43 @@ def backup(keep: int = 14) -> Path:
     for old in sorted(folder.glob("platform-*.sqlite"))[:-keep]:
         old.unlink()
     return target
+
+
+def migrate() -> list[str]:
+    """Add the tables that the release adds to the database, after a backup, and return the differences left.
+
+    Leave a database with changed or removed tables as it is: it needs a new launch."""
+    path = STATE_DIR / "platform.sqlite"
+    if not path.exists() or not differences(path):
+        return []
+    with closing(sqlite3.connect(":memory:")) as release:
+        release.executescript(TABLES.read_text(encoding="utf-8"))
+        expected = columns(release)
+    with closing(sqlite3.connect(path)) as kept:
+        found = columns(kept)
+    for name in Base.metadata.tables:
+        found.pop(name, None)
+    if any(name not in expected or sorted(found[name]) != sorted(expected[name]) for name in found):
+        return differences(path)
+    added = set(expected) - set(found)
+    copied(14)
+    with closing(sqlite3.connect(path)) as kept:
+        kept.executescript(TABLES.read_text(encoding="utf-8"))
+    # Re-save the records that hold values of the new fields in the statements table, so that they move to the new tables.
+    from rdfsolve.client.sql_tables import layout
+    from database import records
+    from linkeddata.profile import shapes_text
+    paths = set()
+    for of_layout in layout(shapes_text()).classes.values():
+        if of_layout.name in added:
+            paths |= set(of_layout.single)
+        paths |= {path for path, name in of_layout.several.items() if of_layout.field_table(name) in added}
+    with session() as db, db.begin():
+        held = sorted({row[0] for row in db.connection().exec_driver_sql(
+            f"SELECT DISTINCT record FROM statements WHERE property IN ({', '.join('?' * len(paths))})", tuple(paths))}) if paths else []
+        for record in held:
+            records.save(db, records.read([record]), record)
+    return differences(path)
 
 
 def session() -> Session:

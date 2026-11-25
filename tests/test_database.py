@@ -96,3 +96,33 @@ def test_export():
     assert not export.export()
     writes.retire(BASE + "tools/x", "Test Editor", "0000-0002-1825-0097")
     assert export.export() and not (export.RECORDS_DIR / "tools" / "x.jsonld").exists()
+
+
+def test_migrate_added_tables():
+    """Add a table of a newer release, and move the values kept in the statements table into it."""
+    table = "schema_software_application__schema_potential_action"
+    mcp = {"@type": "ConsumeAction", "name": "MCP server", "target": {"@id": "https://m.org/mcp"}}
+    writes.save(writes.document(TOOL, BASE + "tools/m", {"name": "M", "potentialAction": [mcp]}), TOOL, "Test Editor", "0000-0002-1825-0097")
+    with database.engine().begin() as connection:
+        rows = connection.exec_driver_sql(f'SELECT record, iri, value, term FROM "{table}"').all()
+        connection.exec_driver_sql(f'DROP TABLE "{table}"')
+        for record, iri, value, term in rows:
+            connection.exec_driver_sql("INSERT INTO statements (record, iri, property, value, term) VALUES (?, ?, ?, ?, ?)",
+                                       (record, iri, "https://schema.org/potentialAction", value, term))
+    database._engines.clear()
+    assert rows and database.differences(database.STATE_DIR / "platform.sqlite")
+    assert database.migrate() == []
+    with database.engine().connect() as connection:
+        assert connection.exec_driver_sql(f'SELECT count(*) FROM "{table}"').scalar() == len(rows)
+        assert connection.exec_driver_sql("SELECT count(*) FROM statements WHERE property = 'https://schema.org/potentialAction'").scalar() == 0
+    assert len(list((database.STATE_DIR / "backups").glob("platform-*.sqlite"))) == 1
+
+
+def test_migrate_leaves_changed_tables():
+    """Leave a database with a changed table as it is."""
+    writes.save(writes.document(TOOL, BASE + "tools/x", {"name": "X"}), TOOL, "Test Editor", "0000-0002-1825-0097")
+    with database.engine().begin() as connection:
+        connection.exec_driver_sql('ALTER TABLE "schema_software_application" ADD COLUMN "extra" TEXT')
+    database._engines.clear()
+    assert database.migrate()
+    assert not (database.STATE_DIR / "backups").exists()
