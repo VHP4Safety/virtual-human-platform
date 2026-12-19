@@ -187,7 +187,7 @@ features:
     name: RO-Crate of models
     class: [FER]
     where: /<model>/ro-crate-metadata.json and /<model>/ro-crate/ (models only)
-    removed_by: [no_rocrate (proposed)]
+    removed_by: [no_rocrate]
     code: "app.py:1057-1076, linkeddata/crates.py:15-122, app.py:1086-1087, _data_links.html:7-9"
     fip:
       - question: F2
@@ -205,11 +205,6 @@ features:
         fer: https://w3id.org/np/RAQy_EWHjCh-ARWWzc44pR1JeFiIxFQyNYNt-_IyflkQM#RO-Crate
         status: [current, planned]
         declarations: [https://w3id.org/np/RA2dZtNnugcLzVvLugK5m0xzi-T-6pEEKo9vQXNZof3c8, https://w3id.org/np/RAOUXdxf8UIoMnixYEzaZrP6daSvl1s--DTrVnCsbYK4k]
-      - question: I3-MD
-        label: "RO-Crate | Research Object Crate"
-        fer: https://w3id.org/np/RAQy_EWHjCh-ARWWzc44pR1JeFiIxFQyNYNt-_IyflkQM#RO-Crate
-        status: [current, planned]
-        declarations: [https://w3id.org/np/RA2dZtNnugcLzVvLugK5m0xzi-T-6pEEKo9vQXNZof3c8, https://w3id.org/np/RAOUXdxf8UIoMnixYEzaZrP6daSvl1s--DTrVnCsbYK4k]
       - question: R1.2-D
         label: "RO-Crate | Research Object Crate"
         fer: https://w3id.org/np/RAQy_EWHjCh-ARWWzc44pR1JeFiIxFQyNYNt-_IyflkQM#RO-Crate
@@ -220,23 +215,18 @@ features:
         fer: https://w3id.org/np/RAQy_EWHjCh-ARWWzc44pR1JeFiIxFQyNYNt-_IyflkQM#RO-Crate
         status: [current, planned]
         declarations: [https://w3id.org/np/RAetchs4unjo8vk6cc3abguYbfOrdn0bIamYnNEZ2HXSo, https://w3id.org/np/RAq9OMBDB-sxi7sV6won-bX2tm_ZTRKuqgRzXxKS8ha_o]
-      - question: R1.2-MD
-        label: "RO-Crate | Research Object Crate"
-        fer: https://w3id.org/np/RAQy_EWHjCh-ARWWzc44pR1JeFiIxFQyNYNt-_IyflkQM#RO-Crate
-        status: [current, planned]
-        declarations: [https://w3id.org/np/RAetchs4unjo8vk6cc3abguYbfOrdn0bIamYnNEZ2HXSo, https://w3id.org/np/RAq9OMBDB-sxi7sV6won-bX2tm_ZTRKuqgRzXxKS8ha_o]
   - key: profiles
     name: Published profiles
     class: [FER]
     where: "/profiles/<name>/<version>[/<file>] (Turtle)"
-    removed_by: [no_conforms_to (proposed)]
+    removed_by: [no_conforms_to]
     code: "app.py:1162-1168, Tool.ttl:14-32"
     fip: []
   - key: pid_doi
     name: DOIs
     class: [FER]
     where: "schema:identifier and sameAs on publications and datasets (BioStudies 10.6019, Zenodo 10.5281); url/value on data and model parts; tool sameAs FAIRsharing DOI"
-    removed_by: [no_pids (proposed)]
+    removed_by: [no_pids]
     code: "linkeddata/parsers/biostudies.py:220-221, tool.html:226-256, pages.py:672"
     fip:
       - question: F1-D
@@ -268,14 +258,14 @@ features:
     name: ORCID iDs
     class: [FER]
     where: "schema:sameAs on people (45 of 81)"
-    removed_by: [no_pids (proposed)]
+    removed_by: [no_pids]
     code: "pages.py:822-834, data_details.html:314-343, biostudies.py:262"
     fip: []
   - key: pid_ror
     name: ROR IDs
     class: [FER]
     where: "schema:sameAs on organisations (24 of 74)"
-    removed_by: [no_pids (proposed)]
+    removed_by: [no_pids]
     code: "pages.py:142-189"
     fip:
       - question: I2-MD
@@ -287,40 +277,40 @@ features:
     name: RRID / Cellosaurus
     class: [FER]
     where: "PropertyValue parts #identifier-n of datasets (propertyID \"RRID\", value CVCL_…, url Cellosaurus or SciCrunch)"
-    removed_by: [no_pids (proposed)]
+    removed_by: [no_pids]
     fip: []
   - key: pid_chem
     name: "Chemical IDs (PubChem, Wikidata, InChIKey, CAS, ChEBI) and the compound helper routes"
     class: [FER]
     where: "PubChem on data identifiers and models; on compound records Wikidata sameAs, inChIKey and CAS; ChEBI in models; /compound/<cwid>; /get_compound_properties|identifiers|toxicology|expdata/<cwid> (JSON)"
-    removed_by: [no_pids (proposed)]
+    removed_by: [no_pids]
     code: "app.py:688-920"
     fip: []
   - key: pid_aopwiki
     name: AOP-Wiki IRIs
     class: [FER]
     where: "schema:about https://aopwiki.org/aops|events/N on datasets; additionalProperty url; method keywords https://identifiers.org/aop.events/N"
-    removed_by: [no_vocab_iris (proposed)]
+    removed_by: [no_vocab_iris]
     code: "questions.yaml:41-45, biostudies.py:242-243"
     fip: []
   - key: pid_grant
     name: Grant identifiers
     class: [FER]
     where: "Grant records: schema:identifier literal (\"731075\", \"NWA 1292.19.272\") and schema:url to cordis.europa.eu or nwo.nl"
-    removed_by: [no_pids (proposed)]
+    removed_by: [no_pids]
     code: "pages.py:835-842, data_details.html:362-380"
     fip: []
   - key: pid_registry_links
     name: "Tool registry links (bio.tools, FAIRsharing, RSD)"
     class: [FER]
     where: "tools schema:sameAs (17); isBasedOn GitHub (49)"
-    removed_by: [no_pids (proposed)]
+    removed_by: [no_pids]
     fip: []
   - key: vocab_terms
     name: "Ontology terms (UBERON, CL, CLO, NCBITaxon, OBI, NCIT, EFO, ExO, GO, BAO, eNanoMapper, MeSH)"
     class: [FER]
     where: datasets about; additionalProperty valueReference; measurementTechnique; keywords; methods additionalType; /api/dump/terms; /api/search?vocabulary=; vocabularies kind; VoID uriSpace; /api/registries
-    removed_by: [no_vocab_iris (proposed)]
+    removed_by: [no_vocab_iris]
     code: "biostudies.py:240-241"
     fip:
       - question: I1-D
@@ -392,13 +382,13 @@ features:
     name: VHP glossary terms (process-flow steps and keywords)
     class: [FER]
     where: "https://vhp4safety.github.io/glossary#VHP…: keywords of tools, methods, data and models; case-study additionalType (process-flow steps); compound sameAs; data url; /vocabularies/vhp4safety-glossary"
-    removed_by: [no_vocab_iris (proposed)]
+    removed_by: [no_vocab_iris]
     fip: []
   - key: licence
     name: Licences
     class: [FER]
     where: "Record schema:license (SPDX, CC URLs); BioStudies 'License' PropertyValues; the platform's CC0 in the HTML footer, the Markdown footer, llms.txt, VoID, Link rel=license and the RO-Crate"
-    removed_by: [no_licence (proposed)]
+    removed_by: [no_licence]
     code: "app.py:1090-1099, base.html:362-363, pages.py:188, crates.py:116-122, linkeddata/void.py:23-39"
     fip:
       - question: I2-MD
@@ -437,7 +427,7 @@ features:
     name: "Provenance (isBasedOn, dates, versions, checksums)"
     class: [FER]
     where: "isBasedOn (BioStudies 13, Zenodo 17, GitHub 49), datePublished (108), dateModified (17, training only), version (21), spdx:checksum on distributions, sitemap lastmod"
-    removed_by: [no_provenance (proposed)]
+    removed_by: [no_provenance]
     code: "app.py:219-231"
     fip:
       - question: R1.2-MD
@@ -450,7 +440,7 @@ features:
     name: "dct:conformsTo profiles"
     class: [FER]
     where: "Bioschemas profiles and platform profiles; in the embed, .jsonld/.ttl/.nt, /api/*, the dump and the RO-Crate"
-    removed_by: [no_conforms_to (proposed)]
+    removed_by: [no_conforms_to]
     code: "documents.py:97-103"
     fip:
       - question: F2
@@ -462,7 +452,7 @@ features:
     name: Links to BioStudies and Zenodo (source records and files)
     class: [FER]
     where: "isBasedOn BioStudies (13 data) and Zenodo (12 data, 5 models); contentUrl on Zenodo files (29) and ftp.ebi.ac.uk (2); models artifactLocation (15)"
-    removed_by: [no_provenance (proposed)]
+    removed_by: [no_provenance]
     code: "linkeddata/parsers/zenodo.py:31-35, biostudies.py:12"
     fip:
       - question: A1.1-D

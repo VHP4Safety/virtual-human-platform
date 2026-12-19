@@ -93,10 +93,13 @@ def labels(fers: list[str]) -> dict[str, str]:
 
 
 def updated(entries: list[dict], pairs: dict, names: dict, used: set) -> list[dict]:
-    """The entries whose pair is still in the FIP, with label, status and declarations from the FIP."""
+    """The entries whose pair is still in the FIP and not listed before, with label, status and declarations from the FIP."""
     kept = []
     for entry in entries:
         pair = (entry["question"], entry["fer"])
+        if pair in used:
+            print(f"listed twice, kept the first: {pair[0]} {entry.get('label', pair[1])}", file=sys.stderr)
+            continue
         if pair not in pairs:
             print(f"no longer in the FIP: {pair[0]} {entry.get('label', pair[1])}", file=sys.stderr)
             continue
