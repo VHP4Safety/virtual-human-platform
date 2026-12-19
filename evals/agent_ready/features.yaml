@@ -12,15 +12,14 @@ fip:
   community: "https://w3id.org/np/RAsCQV3unTq5TRxpOBvJQmxl6hBnQbglg2xM0Fy-vtgP0#VHP"
 
 classes:
-  FAIR: serves a FAIR principle (declared in the FIP or mapped to one)
-  AI-ready: made for LLM agents (llms.txt, Markdown versions, the line for agents, MCP)
-  both: FAIR and AI-ready
-  web: crawler conventions (robots.txt, sitemap.xml)
+  FAIR enabling resource: serves a FAIR principle (declared in the FIP or mapped to one)
+  agent enabling resource: helps software agents find or read the platform (llms.txt, Markdown versions,
+    the line for agents, MCP, robots.txt, sitemap.xml)
 
 features:
   - key: llms
     name: "llms.txt"
-    class: AI-ready
+    class: [agent enabling resource]
     ai_convention: "llms.txt"
     where: "GET /llms.txt (text/markdown)"
     removed_by: [html_only, no_discovery, no_llms]
@@ -28,21 +27,21 @@ features:
     fip: []
   - key: robots
     name: "robots.txt"
-    class: web
+    class: [agent enabling resource]
     where: "GET /robots.txt"
     removed_by: [html_only, no_discovery]
     code: "app.py:243-262"
     fip: []
   - key: sitemap
     name: "Sitemap"
-    class: web
+    class: [agent enabling resource]
     where: "GET /sitemap.xml"
     removed_by: [html_only, no_discovery]
     code: "app.py:199-239, app.py:219-231, app.py:200-241, app.py:337-403, app.py:1020-1025, records_api.py:602-639"
     fip: []
   - key: well_known
     name: ".well-known: API catalog (RFC 9727) and VoID"
-    class: both
+    class: [FAIR enabling resource, agent enabling resource]
     ai_convention: "RFC 9727 API catalog (/.well-known/api-catalog)"
     where: "/.well-known/api-catalog (linkset) and /.well-known/void (Turtle)"
     removed_by: [html_only, no_discovery]
@@ -50,7 +49,7 @@ features:
     fip: []
   - key: link_header
     name: "HTTP Link headers (FAIR Signposting and API links)"
-    class: both
+    class: [FAIR enabling resource, agent enabling resource]
     ai_convention: "API discovery links: rel=service-desc, service-doc, api-catalog"
     where: "Record pages and their formats; /api/*; /; the RO-Crate"
     removed_by: [html_only, no_discovery]
@@ -68,7 +67,7 @@ features:
         declarations: [https://w3id.org/np/RA5tQAW6QSVzN4fjIZsOfi3K5yJu6LmCzaSf5w_RRit-0]
   - key: agent_line
     name: "Line for agents at the foot of each HTML page"
-    class: AI-ready
+    class: [agent enabling resource]
     ai_convention: "Plain-text entry points for agents (<p id=\"agents\">)"
     where: "<p id=\"agents\"> in the footer of base.html"
     removed_by: [html_only, no_discovery]
@@ -76,7 +75,7 @@ features:
     fip: []
   - key: jsonld_embed
     name: "Embedded JSON-LD (record-document and case-document)"
-    class: FAIR
+    class: [FAIR enabling resource]
     where: "<script type=\"application/ld+json\" id=\"record-document\"> and a publisher block in the <head> of record pages; id=\"case-document\" on case-study pages"
     removed_by: [html_only, no_jsonld_embed]
     code: "base.html:36-44, case_studies/casestudy.html:15, app.py:648, app.py:1129-1147, documents.py:87-131, database/records.py:239-242"
@@ -107,7 +106,7 @@ features:
         also_in: [alternates, api, link_header]
   - key: alternates
     name: "Other formats of a page (content negotiation, .jsonld/.ttl/.nt, kind files)"
-    class: FAIR
+    class: [FAIR enabling resource]
     where: "Every record page address, by ending or Accept header; kind files /tools.ttl etc.; / gives VoID"
     removed_by: [html_only, no_alternates]
     code: "app.py:946, records_api.py:29, base.html:15-17, records/_data_links.html:1-10"
@@ -126,7 +125,7 @@ features:
         also_in: [api]
   - key: markdown
     name: "Markdown pages"
-    class: AI-ready
+    class: [agent enabling resource]
     ai_convention: "Markdown versions of pages (.md, Accept text/markdown)"
     where: "<page>.md or Accept text/markdown on pages and on the API (record and listing)"
     removed_by: [html_only, no_alternates, no_markdown]
@@ -134,7 +133,7 @@ features:
     fip: []
   - key: openapi
     name: "OpenAPI description and Swagger UI"
-    class: AI-ready
+    class: [agent enabling resource]
     ai_convention: "OpenAPI service description (Link rel=service-desc)"
     where: "/api/docs/openapi.json and /api/docs/"
     removed_by: [no_openapi]
@@ -142,7 +141,7 @@ features:
     fip: []
   - key: api
     name: "REST API"
-    class: FAIR
+    class: [FAIR enabling resource]
     where: "/api/* (blueprint url_prefix=/api, records_api.py:88)"
     removed_by: [html_only, no_api]
     fip:
@@ -158,35 +157,35 @@ features:
         declarations: [https://w3id.org/np/RAOS1n9Qn5c_knDmLUIhRlRqVDkFTjaWfcWlXCBg_3Qi4]
   - key: api_search
     name: "API search"
-    class: FAIR
+    class: [FAIR enabling resource]
     where: "GET /api/search?text=&of_class=&within=&vocabulary="
     removed_by: []
     code: "records_api.py:533-549"
     fip: []
   - key: api_facets
     name: "API facets"
-    class: FAIR
+    class: [FAIR enabling resource]
     where: "GET /api/<kind>/facets"
     removed_by: []
     code: "records_api.py:642-655"
     fip: []
   - key: api_dump
     name: "API dump"
-    class: FAIR
+    class: [FAIR enabling resource]
     where: "GET /api/dump (records) and /api/dump/terms (terms with labels)"
     removed_by: []
     code: "records_api.py:843-867, documents.py:137-160, run.py:462-464"
     fip: []
   - key: api_shapes
     name: "SHACL shapes"
-    class: FAIR
+    class: [FAIR enabling resource]
     where: "GET /api/shapes.ttl; Link rel=ldp#constrainedBy"
     removed_by: []
     code: "records_api.py:869-878, app.py:1088, pages.py:248"
     fip: []
   - key: rocrate
     name: "RO-Crate of models"
-    class: FAIR
+    class: [FAIR enabling resource]
     where: "/<model>/ro-crate-metadata.json and /<model>/ro-crate/ (models only)"
     removed_by: [no_rocrate (proposed)]
     code: "app.py:1057-1076, linkeddata/crates.py:15-122, app.py:1086-1087, _data_links.html:7-9"
@@ -228,14 +227,14 @@ features:
         declarations: [https://w3id.org/np/RAetchs4unjo8vk6cc3abguYbfOrdn0bIamYnNEZ2HXSo, https://w3id.org/np/RAq9OMBDB-sxi7sV6won-bX2tm_ZTRKuqgRzXxKS8ha_o]
   - key: profiles
     name: "Published profiles"
-    class: FAIR
+    class: [FAIR enabling resource]
     where: "/profiles/<name>/<version>[/<file>] (Turtle)"
     removed_by: [no_conforms_to (proposed)]
     code: "app.py:1162-1168, Tool.ttl:14-32"
     fip: []
   - key: pid_doi
     name: "DOIs"
-    class: FAIR
+    class: [FAIR enabling resource]
     where: "schema:identifier and sameAs on publications and datasets (BioStudies 10.6019, Zenodo 10.5281); url/value on data and model parts; tool sameAs FAIRsharing DOI"
     removed_by: [no_pids (proposed)]
     code: "linkeddata/parsers/biostudies.py:220-221, tool.html:226-256, pages.py:672"
@@ -267,14 +266,14 @@ features:
         declarations: [https://w3id.org/np/RAnAXjk8bqCRNVOMFnaDBnJ9Y18jXlLx5gd7UxvZ35MR0]
   - key: pid_orcid
     name: "ORCID iDs"
-    class: FAIR
+    class: [FAIR enabling resource]
     where: "schema:sameAs on people (45 of 81)"
     removed_by: [no_pids (proposed)]
     code: "pages.py:822-834, data_details.html:314-343, biostudies.py:262"
     fip: []
   - key: pid_ror
     name: "ROR IDs"
-    class: FAIR
+    class: [FAIR enabling resource]
     where: "schema:sameAs on organisations (24 of 74)"
     removed_by: [no_pids (proposed)]
     code: "pages.py:142-189"
@@ -286,40 +285,40 @@ features:
         declarations: [https://w3id.org/np/RAgqlifI12sfj1CiyzHurA_bgYIRYUGhaukKbS8jaEzgI]
   - key: pid_rrid
     name: "RRID / Cellosaurus"
-    class: FAIR
+    class: [FAIR enabling resource]
     where: "PropertyValue parts #identifier-n of datasets (propertyID \"RRID\", value CVCL_…, url Cellosaurus or SciCrunch)"
     removed_by: [no_pids (proposed)]
     fip: []
   - key: pid_chem
     name: "Chemical IDs (PubChem, Wikidata, InChIKey, CAS, ChEBI) and the compound helper routes"
-    class: FAIR
+    class: [FAIR enabling resource]
     where: "PubChem on data identifiers and models; on compound records Wikidata sameAs, inChIKey and CAS; ChEBI in models; /compound/<cwid>; /get_compound_properties|identifiers|toxicology|expdata/<cwid> (JSON)"
     removed_by: [no_pids (proposed)]
     code: "app.py:688-920"
     fip: []
   - key: pid_aopwiki
     name: "AOP-Wiki IRIs"
-    class: FAIR
+    class: [FAIR enabling resource]
     where: "schema:about https://aopwiki.org/aops|events/N on datasets; additionalProperty url; method keywords https://identifiers.org/aop.events/N"
     removed_by: [no_vocab_iris (proposed)]
     code: "questions.yaml:41-45, biostudies.py:242-243"
     fip: []
   - key: pid_grant
     name: "Grant identifiers"
-    class: FAIR
+    class: [FAIR enabling resource]
     where: "Grant records: schema:identifier literal (\"731075\", \"NWA 1292.19.272\") and schema:url to cordis.europa.eu or nwo.nl"
     removed_by: [no_pids (proposed)]
     code: "pages.py:835-842, data_details.html:362-380"
     fip: []
   - key: pid_registry_links
     name: "Tool registry links (bio.tools, FAIRsharing, RSD)"
-    class: FAIR
+    class: [FAIR enabling resource]
     where: "tools schema:sameAs (17); isBasedOn GitHub (49)"
     removed_by: [no_pids (proposed)]
     fip: []
   - key: vocab_terms
     name: "Ontology terms (UBERON, CL, CLO, NCBITaxon, OBI, NCIT, EFO, ExO, GO, BAO, eNanoMapper, MeSH)"
-    class: FAIR
+    class: [FAIR enabling resource]
     where: "datasets about; additionalProperty valueReference; measurementTechnique; keywords; methods additionalType; /api/dump/terms; /api/search?vocabulary=; vocabularies kind; VoID uriSpace; /api/registries"
     removed_by: [no_vocab_iris (proposed)]
     code: "biostudies.py:240-241"
@@ -391,13 +390,13 @@ features:
         declarations: [https://w3id.org/np/RAis7BhLseD3xBd0ebbbiTQYKGxbD0Be3X2B27KZMLpOE]
   - key: vocab_glossary
     name: "VHP glossary terms (process-flow steps and keywords)"
-    class: FAIR
+    class: [FAIR enabling resource]
     where: "https://vhp4safety.github.io/glossary#VHP…: keywords of tools, methods, data and models; case-study additionalType (process-flow steps); compound sameAs; data url; /vocabularies/vhp4safety-glossary"
     removed_by: [no_vocab_iris (proposed)]
     fip: []
   - key: licence
     name: "Licences"
-    class: FAIR
+    class: [FAIR enabling resource]
     where: "Record schema:license (SPDX, CC URLs); BioStudies 'License' PropertyValues; the platform's CC0 in the HTML footer, the Markdown footer, llms.txt, VoID, Link rel=license and the RO-Crate"
     removed_by: [no_licence (proposed)]
     code: "app.py:1090-1099, base.html:362-363, pages.py:188, crates.py:116-122, linkeddata/void.py:23-39"
@@ -436,7 +435,7 @@ features:
         also_in: [llms, link_header, well_known]
   - key: provenance
     name: "Provenance (isBasedOn, dates, versions, checksums)"
-    class: FAIR
+    class: [FAIR enabling resource]
     where: "isBasedOn (BioStudies 13, Zenodo 17, GitHub 49), datePublished (108), dateModified (17, training only), version (21), spdx:checksum on distributions, sitemap lastmod"
     removed_by: [no_provenance (proposed)]
     code: "app.py:219-231"
@@ -449,7 +448,7 @@ features:
         also_in: [pid_orcid, jsonld_embed]
   - key: conforms_to
     name: "dct:conformsTo profiles"
-    class: FAIR
+    class: [FAIR enabling resource]
     where: "Bioschemas profiles and platform profiles; in the embed, .jsonld/.ttl/.nt, /api/*, the dump and the RO-Crate"
     removed_by: [no_conforms_to (proposed)]
     code: "documents.py:97-103"
@@ -461,7 +460,7 @@ features:
         declarations: [https://w3id.org/np/RA085QMEhV8UidzaVBeURQHWd-gOXN_HlYYYZ-YnsZbWk]
   - key: source_links
     name: "Links to BioStudies and Zenodo (source records and files)"
-    class: FAIR
+    class: [FAIR enabling resource]
     where: "isBasedOn BioStudies (13 data) and Zenodo (12 data, 5 models); contentUrl on Zenodo files (29) and ftp.ebi.ac.uk (2); models artifactLocation (15)"
     removed_by: [no_provenance (proposed)]
     code: "linkeddata/parsers/zenodo.py:31-35, biostudies.py:12"
@@ -528,7 +527,7 @@ features:
         declarations: [https://w3id.org/np/RA7xN--pKxkq-7PN5hk4PcYyM65EWnycy131o5RKiwNNs]
   - key: mcp_actions
     name: "MCP servers of tools (record field)"
-    class: AI-ready
+    class: [agent enabling resource]
     ai_convention: "MCP (Model Context Protocol) server endpoints named in records"
     where: "Tool schema:potentialAction ConsumeAction 'MCP server' with a target URL and additionalType https://modelcontextprotocol.io/"
     removed_by: []
