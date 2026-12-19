@@ -1,0 +1,339 @@
+id: https://platform.vhp4safety.nl/evals/agent_ready/schema
+name: agent_ready
+title: Agent-readiness eval of the VHP4Safety platform
+description: >-
+  The data of the agent-readiness eval (evals/agent_ready): the features of the platform that a condition can remove,
+  the FAIR enabling resources (FERs) and the FIP declarations they relate to, the conditions, the questions, and the
+  results of runs. Resources, declarations and features are kept apart and related many-to-many: a resource such as
+  RO-Crate is named in FIP declarations, statements of how the community uses it for one FIP question, and a feature,
+  what the platform shows the agent, implements question-resource pairs of the FIP. A feature names its pairs, which
+  stay the same across versions of the FIP; the declaration nanopublications get new IRIs with each version and are
+  filled in by fip.py. Keys are plain words, as in the other YAML files of the repository; the terms they stand for
+  are given here.
+license: AGPL-3.0-or-later
+version: 0.2.0
+prefixes:
+  linkml: https://w3id.org/linkml/
+  fip: https://w3id.org/fair/fip/terms/
+  fair: https://w3id.org/fair/principles/terms/
+  npx: http://purl.org/nanopub/x/
+  np: http://www.nanopub.org/nschema#
+  schema: http://schema.org/
+  rdfs: http://www.w3.org/2000/01/rdf-schema#
+  agentready: https://platform.vhp4safety.nl/evals/agent_ready/schema/
+default_prefix: agentready
+default_range: string
+imports:
+  - linkml:types
+
+classes:
+  FeatureInventory:
+    tree_root: true
+    description: The contents of features.yaml.
+    slots: [fip, resources, declarations, features, conditions, proposed, kept, unmapped]
+    slot_usage:
+      declarations:
+        inlined_as_list: true
+
+  FipProfile:
+    class_uri: fip:FAIR-Implementation-Profile
+    description: The published FIP the features are compared with, at its latest version.
+    slots: [id, label, version, nanopublication, index, community]
+
+  FairEnablingResource:
+    class_uri: fip:FAIR-Enabling-Resource
+    description: A FAIR enabling resource (FER) that the FIP names, such as RO-Crate.
+    slots: [id, label]
+
+  FipDeclaration:
+    class_uri: fip:FIP-Declaration
+    description: >-
+      One declaration of the FIP: for one FIP question, the resources the community uses, plans to use, or plans to
+      replace. Written by fip.py.
+    slots: [id, nanopublication, question, uses, plans, replaces]
+
+  QuestionResource:
+    description: A FIP question with one resource declared for it; the link between a feature and the FIP.
+    slots: [question, resource]
+
+  Kept:
+    is_a: QuestionResource
+    description: A question-resource pair of the FIP that no condition can remove, with the reason.
+    slots: [why]
+
+  Feature:
+    description: >-
+      What the platform shows the agent and a condition can remove. Its class says whether it serves a FAIR principle
+      (FER), helps agents (AER), or both.
+    slots: [id, label, class, convention, where, code, principles, questions, alternatives, elsewhere, implements,
+            declarations]
+
+  Condition:
+    description: A condition of the eval, with the features it removes from what the agent sees.
+    slots: [id, removes]
+
+  FipQuestion:
+    description: A question of the FIP, e.g. fip:FIP-Question-I3-MD or fip:FIP-S-Question-FAIR-Practice.
+    slots: [id]
+
+  Nanopublication:
+    class_uri: np:Nanopublication
+    slots: [id]
+
+  NanopubIndex:
+    class_uri: npx:NanopubIndex
+    slots: [id]
+
+  FairImplementationCommunity:
+    class_uri: fip:FAIR-Implementation-Community
+    slots: [id]
+
+  QuestionSet:
+    description: The contents of questions.yaml.
+    slots: [base, questions]
+    slot_usage:
+      questions:
+        inlined_as_list: true
+
+  Question:
+    description: A competency question; its answer is the set of records its gold SPARQL query finds in the dump.
+    slots: [id, tags]
+    attributes:
+      question:
+        required: true
+        description: The question as the agent gets it.
+      gold:
+        required: true
+        description: "SPARQL over the dump; p: is the base of the records, and schema:, rdf: and bs: are declared."
+
+  Result:
+    description: One answer of the agent to one question under one condition (a line of results.jsonl, as run.py writes it).
+    slots: [prompt_id, prompt, tags, rep, condition, model, stop_reason, status, grade, latency_s, tool_calls, usage,
+            in_tokens, out_tokens, aux_usage, attempts, cost_usd, meta]
+
+  Grade:
+    description: The score of an answer against the gold set of records.
+    attributes:
+      f1: {range: float, description: Harmonic mean of precision and recall.}
+      precision: {range: float, description: Share of the given records that are in the gold set.}
+      recall: {range: float, description: Share of the gold records that were given.}
+      exact: {range: float, description: 1 when the given set equals the gold set.}
+      answered: {range: float, description: 1 when the agent gave a list.}
+
+  ResultMeta:
+    description: What the run used and gave (the meta object of a result).
+    attributes:
+      features:
+        range: Any
+        description: How many addresses of each kind (enum Route) the agent fetched.
+      given:
+        multivalued: true
+        description: The record addresses the agent gave.
+      gold:
+        multivalued: true
+        description: The record addresses of the gold answer.
+      missing:
+        multivalued: true
+        description: Gold records the agent did not give.
+      extra:
+        multivalued: true
+        description: Records the agent gave that are not in the gold set.
+
+  Any:
+    class_uri: linkml:Any
+    description: Any value, kept as run.py writes it.
+
+slots:
+  id:
+    identifier: true
+    description: An IRI for FIPs, resources and declarations; a short name for features, conditions and questions.
+  label:
+    slot_uri: rdfs:label
+  version:
+    slot_uri: schema:version
+  nanopublication:
+    range: Nanopublication
+    description: The nanopublication that publishes the FIP or the declaration.
+  index:
+    slot_uri: fip:has-declaration-index
+    range: NanopubIndex
+  community:
+    slot_uri: fip:declared-by
+    range: FairImplementationCommunity
+  question:
+    slot_uri: fip:refers-to-question
+    range: FipQuestion
+    required: true
+  uses:
+    slot_uri: fip:declares-current-use-of
+    range: FairEnablingResource
+    multivalued: true
+  plans:
+    slot_uri: fip:declares-planned-use-of
+    range: FairEnablingResource
+    multivalued: true
+  replaces:
+    slot_uri: fip:declares-planned-replacement-of
+    range: FairEnablingResource
+    multivalued: true
+    description: The resources the community plans to replace (by those in plans).
+  resource:
+    range: FairEnablingResource
+    required: true
+  why:
+    required: true
+  fip:
+    range: FipProfile
+    inlined: true
+  resources:
+    range: FairEnablingResource
+    multivalued: true
+    inlined_as_list: true
+    description: The resources the FIP names; written by fip.py.
+  declarations:
+    range: FipDeclaration
+    multivalued: true
+    description: >-
+      The declarations of the FIP (in the inventory, written by fip.py), or the declarations that state the pairs a
+      feature implements (in a feature, written by fip.py).
+  features:
+    range: Feature
+    multivalued: true
+    inlined_as_list: true
+  conditions:
+    range: Condition
+    multivalued: true
+    inlined: true
+    description: The conditions in run.py, each with the features it removes.
+  proposed:
+    range: Condition
+    multivalued: true
+    inlined: true
+    description: Conditions not yet in run.py.
+  kept:
+    range: Kept
+    multivalued: true
+    inlined_as_list: true
+  unmapped:
+    range: QuestionResource
+    multivalued: true
+    inlined_as_list: true
+    description: Pairs of the FIP that no feature implements and no kept entry names; written by fip.py.
+  class:
+    range: FeatureClass
+    multivalued: true
+    required: true
+  convention:
+    description: The convention for agents the feature follows, such as llms.txt or RFC 9727.
+  where:
+    description: "Where on the platform the feature is: routes, headers, page parts."
+  code:
+    multivalued: true
+    description: The code that implements the feature, as path:lines from the root of the repository.
+  principles:
+    slot_uri: fip:refers-to-principle
+    range: FairPrinciple
+    multivalued: true
+    description: The FAIR principles the feature is proposed to serve; a proposal, unlike the declarations of the FIP.
+  questions:
+    range: Question
+    multivalued: true
+    description: >-
+      The questions of the eval (in questions.yaml), or the questions that test a feature: those whose gold query
+      follows what the feature carries (in a feature).
+  alternatives:
+    range: Feature
+    multivalued: true
+    description: Other features that still carry the same information when this one is removed.
+  elsewhere:
+    multivalued: true
+    description: Routes to the same information that are not features in this file, such as HTML listings or address slugs; no condition removes them.
+  implements:
+    range: QuestionResource
+    multivalued: true
+    inlined_as_list: true
+    description: The question-resource pairs of the FIP the feature implements; written by hand.
+  removes:
+    range: Feature
+    multivalued: true
+  base:
+    range: uri
+  tags:
+    multivalued: true
+  prompt_id:
+    range: Question
+  prompt:
+  rep:
+    range: integer
+  condition:
+    range: Condition
+  model:
+  stop_reason:
+  status:
+  grade:
+    range: Grade
+    inlined: true
+  latency_s:
+    range: float
+  tool_calls:
+    range: integer
+  usage:
+    range: Any
+  in_tokens:
+    range: integer
+  out_tokens:
+    range: integer
+  aux_usage:
+    range: Any
+  attempts:
+    range: integer
+  cost_usd:
+    range: float
+  meta:
+    range: ResultMeta
+    inlined: true
+
+enums:
+  FeatureClass:
+    description: The classes of features, in this file's own sense; a feature is not a fip:FAIR-Enabling-Resource.
+    permissible_values:
+      FER:
+        description: FAIR enabling resource; the feature serves a FAIR principle.
+      AER:
+        description: Agent enabling resource; the feature helps software agents, crawlers included, find or read the platform.
+
+  FairPrinciple:
+    description: The FAIR principles and sub-principles.
+    permissible_values:
+      F1: {meaning: fair:F1}
+      F2: {meaning: fair:F2}
+      F3: {meaning: fair:F3}
+      F4: {meaning: fair:F4}
+      A1: {meaning: fair:A1}
+      A1.1: {meaning: fair:A1.1}
+      A1.2: {meaning: fair:A1.2}
+      A2: {meaning: fair:A2}
+      I1: {meaning: fair:I1}
+      I2: {meaning: fair:I2}
+      I3: {meaning: fair:I3}
+      R1: {meaning: fair:R1}
+      R1.1: {meaning: fair:R1.1}
+      R1.2: {meaning: fair:R1.2}
+      R1.3: {meaning: fair:R1.3}
+
+  Route:
+    description: The kinds of address run.py counts in a result (meta.features), with the feature each belongs to.
+    permissible_values:
+      llms: {annotations: {feature: llms}}
+      robots: {annotations: {feature: robots}}
+      sitemap: {annotations: {feature: sitemap}}
+      well_known: {annotations: {feature: well_known}}
+      openapi: {annotations: {feature: openapi}}
+      api_search: {annotations: {feature: api_search}}
+      api_facets: {annotations: {feature: api_facets}}
+      api_dump: {annotations: {feature: api_dump}}
+      api: {annotations: {feature: api}}
+      markdown: {annotations: {feature: markdown}}
+      page_rdf: {annotations: {feature: alternates}}
+      page_html:
+        description: The HTML pages; no feature removes them.

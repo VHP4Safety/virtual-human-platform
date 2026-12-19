@@ -1,528 +1,854 @@
-# Features of the development platform for the agent-readiness eval (evals/agent_ready/run.py).
-# Each feature has a class, the eval conditions that remove it, and the declarations of the published FIP
-# "Virtual Human Platform" that it carries (nanopublication IRIs). Declarations the fetch filter cannot remove
-# are listed under not_ablatable. State of the platform on 19 Dec 2026 (branch pseudo, db9bfd7).
-# proposed_conditions are not in run.py yet. fip.py keeps the FIP parts up to date with the latest FIP version.
+# Features of the development platform for the agent-readiness eval (evals/agent_ready/run.py), with the FIP
+# "Virtual Human Platform" they relate to. Schema: agent_ready.linkml.yaml. Three things are kept apart: resources,
+# the FAIR enabling resources the FIP names; declarations, one per declaration nanopublication of the FIP; and
+# features, what the platform shows the agent. The class of a feature is FER (it serves a FAIR principle) or AER (it
+# helps agents), in this file's own sense. implements names the question-resource pairs of the FIP that a feature
+# carries, by hand; fip.py writes fip, resources, declarations, the declarations of each feature and unmapped from the
+# latest version of the FIP. proposed are conditions that are not in run.py yet; kept are pairs that no condition can
+# remove. Platform state: 19 Dec 2026 (branch pseudo, db9bfd7).
+# Check: uvx --from linkml linkml validate -s agent_ready.linkml.yaml -C FeatureInventory features.yaml
 
 fip:
-  iri: https://w3id.org/np/RA_dEn3j-W0bDbnNt1gLL4MVfRpfNRa4BSN7siaAPnLGo/fip
+  id: https://w3id.org/np/RA_dEn3j-W0bDbnNt1gLL4MVfRpfNRa4BSN7siaAPnLGo/fip
   label: Virtual Human Platform
   version: 1.2.0
   nanopublication: https://w3id.org/np/RA_dEn3j-W0bDbnNt1gLL4MVfRpfNRa4BSN7siaAPnLGo
-  declaration_index: https://w3id.org/np/RAfaRDrfEw4F0hiS8gkuJO4UgdF2gm7c-6jq9WUZ17Zx4
+  index: https://w3id.org/np/RAfaRDrfEw4F0hiS8gkuJO4UgdF2gm7c-6jq9WUZ17Zx4
   community: https://w3id.org/np/RAsCQV3unTq5TRxpOBvJQmxl6hBnQbglg2xM0Fy-vtgP0#VHP
 
-classes:
-  FER: "FAIR enabling resource, serves a FAIR principle (declared in the FIP or mapped to one)"
-  AER: "agent enabling resource, helps software agents find or read the platform (llms.txt, Markdown versions, the line for agents, MCP, robots.txt, sitemap.xml)"
+resources:
+  - id: https://fairsharing.org/fairsharing_records/3517
+    label: Bioschemas Deploys
+  - id: https://doi.org/10.25504/FAIRsharing.mtjvme
+    label: BioStudies
+  - id: http://purl.org/np/RAQ__sGdY_Qc7l1O_zmn4nr-pMBOxKU04Ur9s998rS6Fc#CC-BY-4.0
+    label: CC BY 4.0 | Attribution 4.0 International
+  - id: http://purl.org/np/RAEEcqbP_ghoZdqL-qsrjYp3YREEZMKuXb4t7xSGnIov8#CC-BY-SA-4.0
+    label: CC BY SA 4.0 | Attribution-ShareAlike 4.0 International
+  - id: http://purl.org/np/RAsHps5X17EiVP-ByVsvIqn3rKwP64PFqiH1IWY4Pe5i4#CC-BY-NC-ND-4.0
+    label: CC BY-NC-ND 4.0 | Attribution-NonCommercial-NoDerivatives 4.0 International
+  - id: http://purl.org/np/RAq55jS4TCF-u0HLARDjWevzMv8k-NY7737bSJVzRAY2w#CC0-1.0
+    label: CC0 1.0 | CC0 1.0 Universal Public Domain Dedication
+  - id: https://w3id.org/np/RAp6se1m1-5iHNusulzov4Tglz1GP9ObzXMkE2c2uGrNM/CLO
+    label: Cell Line Ontology
+  - id: https://w3id.org/np/RAaMfrg-BGQ2si2lAA0giN_F-FQCTyojzfdu2vA7nVMvE#CL
+    label: Cell Ontology
+  - id: http://purl.org/np/RATt4Su6Nt6dP4JShHtWnxp2s8-lIB-C3qVmoJih2A5nQ#CVCL
+    label: Cellosaurus
+  - id: https://w3id.org/np/RAiHZjVo32RyXg_i777br8u1oT-TW6ul20Xv5HAWszcis#ChEBI
+    label: ChEBI | Chemical Entities of Biological Interest
+  - id: http://purl.org/np/RAjVxRNP49c46sqVOKYpn_xJAo1GvBOUfTPiSO0uIbmfk#Crossref
+    label: Crossref (DOI)
+  - id: http://purl.org/np/RAcNC9zQOEc9RPXD07R91aMNSlYmJR9G4kRT_Pm4FpzkE#CSV
+    label: CSV File Format
+  - id: https://w3id.org/np/RAaPPAH6FI8lP5Nhd2XqG6F7FFiY22a9zuNquPZXkIl0k/DataCiteVoc
+    label: "DataCite Appendix 1: Controlled List Definitions"
+  - id: http://purl.org/np/RATn3tHBlRq3NMNC67hGGrwX4v18uhr7uaBwRT1krJEHs#DataCite_DOI_Resolution_Service
+    label: DataCite DOI Resolution Service
+  - id: http://purl.org/np/RAko0U2Q8boW-drM8t11DcbX6Ixu2mcSQf-2BrM07geIQ#datacite_metadata_scheme
+    label: DataCite Metadata Scheme
+  - id: https://doi.org/10.25504/FAIRsharing.yknezb
+    label: DataCite Repository | DataCite
+  - id: http://purl.org/np/RAnAWGdeI_1GGmDAqv-vZjby5XqbL2ZujNz1vgwK_6cRI#DOI
+    label: DOI | Digital Object Identifier
+  - id: http://purl.org/np/RAGVk8evrODJcvukhw3d74EG_DeKU90r9uyfUlHNAwlOI#eNM
+    label: eNanoMapper ontology
+  - id: https://w3id.org/np/RAZ816KUJg3Tjnr9iOWj6HLCKdw8s6bvYBfoCgxXj44sw#ExO
+    label: ExO | Exposure Ontology
+  - id: http://purl.org/np/RA6roi86ztkS2GF7WbbFpLvhmJCCEA7AByx6M9fJfZVZs#fsp
+    label: FAIR Signposting
+  - id: https://w3id.org/np/RA3lFrpv_87pMoKp3pQdEemTnUULoMD8AgZVWwVWxtBS4#FAIR_signposting
+    label: FAIR Signposting
+  - id: http://purl.org/np/RARv4EFw3iwjRn01xnpto4yzc15buTVcm2_q-8a3jLoZw#FTP
+    label: FTP | File Transfer Protocol
+  - id: https://doi.org/10.25504/FAIRsharing.6xq0ee
+    label: Gene Ontology | GO
+  - id: https://w3id.org/np/RAev60yLKJrodAbXI5cKPXMQ4GruzuEVe9bkFPu4OUQR0/GithubLogin
+    label: Github Login
+  - id: https://w3id.org/np/RAuJI417sR3f1u6sMeRXEe3f9Dt4C0rrYR2Obc5mZ14hY/GitHub
+    label: GitHub Source Control
+  - id: http://purl.org/np/RAF1ANn-BCFop0OBMOC7S8NtG0y_xYhRX4tAu37XZVCo0#HTTPS
+    label: HTTPS | Hypertext Transfer Protocol Secure
+  - id: https://w3id.org/np/RA0DJs53g4suaKVxKKZtyT9391GI9tohZ_6ZAqUo-_OLI#IAOPO
+    label: IAOPO | Initial Adverse Outcome Pathway ontology
+  - id: http://purl.org/np/RAypIT9C-q0n_Y2tOPqCOM19ETJNWdvNI40rVF11AMoiw#JSON
+    label: JSON | JavaScript Object Notation
+  - id: http://purl.org/np/RAQKjgd7Ug9xSo4J0REW_AHGOJyaF9-ydj60nunqQ0qVg#JSON-LD
+    label: JSON-LD | JavaScript Object Notation for Linking Data
+  - id: http://purl.org/np/RAt0hUGI9DUyQvTyIorbdbHDHKItMHif6GjSoIYUYvNxM#MeSH
+    label: MeSH|Medical Subject Headings
+  - id: http://purl.org/np/RAmB_YG3TWTE-G51xryPusqyWyh2VxDrwF4PKNWMN_tDc#NTriples
+    label: N-Triples format
+  - id: https://w3id.org/np/RAPNgQSBTCvTZFkscxMdUvcCqTWMQN-icClHjdRNOQMPw#NCBI-Taxonomy
+    label: NCBI Taxonomy | National Center for Biotechnology Information Taxonomy
+  - id: http://purl.org/np/RAPqwCxwS40FF464D0fQd5t-eAe0Ye7DJj9Vr6U1IZ6N8#NCIt
+    label: NCIt|National Cancer Institute Thesaurus
+  - id: http://purl.org/np/RAnwFn9lcKK8S2tccnwPZJw-0_hF5N03BL-8BuchPHtvQ#OAI-PMH
+    label: OAI-PMH Schema | Open Archives Initiative Protocol for Metadata Harvesting Schema
+  - id: https://w3id.org/np/RAgDlYRUxJqhutKuJoJ1SkYKQm5eW1pc3HllrVzGErFug#OBI
+    label: Ontology for Biomedical Investigations
+  - id: http://purl.org/np/RA63-_ZV5MsUMBGvOTpqpqg3rxn7dSkHD8HOq4f2cdyvc#OPENDATA
+    label: Open Data
+  - id: https://w3id.org/np/RAncf2hj1w4rywAclhA_R0vx54K-OJNGdUjyeycfWF6i0#ORCID-AAI
+    label: ORCID-AAI | Open Researcher and Contributor ID AAI service
+  - id: http://purl.org/np/RAIpnldLlIedp5J7Jcy8pt_X9_YpOez4rO-fHxZl0T96Y#OWL
+    label: OWL | Web Ontology Language
+  - id: http://purl.org/np/RAnkRRbkigfQpL2ERK1jVqwA9Brwu1GcORfTbfQMWHfC4#PROV-O
+    label: PROV-O | W3C PROV Ontology
+  - id: http://purl.org/np/RAyw_pe27xoto8fkWHU7X_LjUY8-zJ39weh-7krx8t7FA#R-File-Format
+    label: R File Format
+  - id: http://purl.org/np/RAutRQwoS4d5eLq7eBV1xsnWZ2spDYH4xfhhRzOxSZdhs#RDF
+    label: RDF | Resource Description Framework
+  - id: https://doi.org/10.25504/FAIRsharing.f73143
+    label: Research Organization Registry ID Schema | ROR ID
+  - id: http://purl.org/np/RAszH6lU-Zc3UO7MHPKj1Lb0dmMmaTJrRvQ0jqpXMyFY4#REST
+    label: REST | Representational state transfer
+  - id: https://w3id.org/np/RAQy_EWHjCh-ARWWzc44pR1JeFiIxFQyNYNt-_IyflkQM#RO-Crate
+    label: RO-Crate | Research Object Crate
+  - id: https://w3id.org/np/RAXKj086gOTnOBnbQShZIh7Stz6ahqaWRKxf3dMq6M2oM#Schema.org
+    label: Schema.org
+  - id: http://purl.org/np/RAfpqImxNsTJLDAV3ZvcQBOddyZf-Yhl2WHXFpGHOLe-Y#Schema.org_Dataset
+    label: Schema.org Dataset
+  - id: http://purl.org/np/RAGAqZMETa6UkCriDtorwoxKXvusy3FaGs5y4udMOpvhg#SPARQL_endpoint
+    label: SPARQL (open) endpoint
+  - id: https://w3id.org/np/RAo7TljCga3GzGP-f9t309hIiUaFh2mHpXWQW_kPbOlFs/SPDX-Licenses
+    label: SPDX License List
+  - id: https://doi.org/10.25504/FAIRsharing.a6r7zs
+    label: The bioscientific data analysis and management ontology | EDAM
+  - id: https://w3id.org/np/RABXCF58P5ZJ6B0IBDUXa-32f6n3jDbrs0Z3ZK5hq1w8Y#ToxTemp
+    label: "ToxTemp: A Standardized Framework and Database for Documenting and Assessing Readiness of In Vitro Test Methods"
+  - id: http://purl.org/np/RAcAe-ljg14EaVYyTAMCtNltLR8DW8Bqr3W3Z6f3SmTvM#Turtle
+    label: Turtle Format
+  - id: http://purl.org/np/RAT8JraaK8NUg89sUA5I8lJd-FyRfDvaDadRRJm_oC_nU#UBERON
+    label: UBER Anatomy ONtology
+  - id: http://purl.org/np/RAQKRYjUrndhJAbsgnuhr1Z3DecqtWVl1qUTC2cPpyLDY#Zenodo
+    label: Zenodo
+  - id: https://w3id.org/np/RAkz7MWhq2kOVFnmFG45BasszmWpp9IIsoNbowfxPplvA#ZMPP
+    label: ZMPP | Zenodo metadata preservation policy
+
+declarations:
+  - id: https://w3id.org/np/RA60iJK0nOyGQVTg-osGEqohJNTpA5C2W1dyw8_upnjKc/declaration
+    nanopublication: https://w3id.org/np/RA60iJK0nOyGQVTg-osGEqohJNTpA5C2W1dyw8_upnjKc
+    question: fip:FIP-Question-A1.1-D
+    uses: [http://purl.org/np/RARv4EFw3iwjRn01xnpto4yzc15buTVcm2_q-8a3jLoZw#FTP]
+  - id: https://w3id.org/np/RAFfOcbhv4ef8R2LURgxeqc4W3JdvPAGrCQnYBPFNHONA/declaration
+    nanopublication: https://w3id.org/np/RAFfOcbhv4ef8R2LURgxeqc4W3JdvPAGrCQnYBPFNHONA
+    question: fip:FIP-Question-A1.1-D
+    uses: [http://purl.org/np/RAF1ANn-BCFop0OBMOC7S8NtG0y_xYhRX4tAu37XZVCo0#HTTPS]
+  - id: https://w3id.org/np/RAO2u8jf3Hn15qa--fiYn2QU4rYeipXQSwqTWM-Jf3CMc/declaration
+    nanopublication: https://w3id.org/np/RAO2u8jf3Hn15qa--fiYn2QU4rYeipXQSwqTWM-Jf3CMc
+    question: fip:FIP-Question-A1.1-D
+    uses: [http://purl.org/np/RAszH6lU-Zc3UO7MHPKj1Lb0dmMmaTJrRvQ0jqpXMyFY4#REST]
+  - id: https://w3id.org/np/RASW8gV6vWzqSwma98Yc_yw1owhLUHB6VRZ0HLVzE5Unc/declaration
+    nanopublication: https://w3id.org/np/RASW8gV6vWzqSwma98Yc_yw1owhLUHB6VRZ0HLVzE5Unc
+    question: fip:FIP-Question-A1.1-D
+    uses: [http://purl.org/np/RAGAqZMETa6UkCriDtorwoxKXvusy3FaGs5y4udMOpvhg#SPARQL_endpoint]
+  - id: https://w3id.org/np/RAM_CgesinSycVqvuOhMb7HdMlDzedNg2HNy3OWMd7ZH4/declaration
+    nanopublication: https://w3id.org/np/RAM_CgesinSycVqvuOhMb7HdMlDzedNg2HNy3OWMd7ZH4
+    question: fip:FIP-Question-A1.1-MD
+    uses: [http://purl.org/np/RAF1ANn-BCFop0OBMOC7S8NtG0y_xYhRX4tAu37XZVCo0#HTTPS]
+  - id: https://w3id.org/np/RAOS1n9Qn5c_knDmLUIhRlRqVDkFTjaWfcWlXCBg_3Qi4/declaration
+    nanopublication: https://w3id.org/np/RAOS1n9Qn5c_knDmLUIhRlRqVDkFTjaWfcWlXCBg_3Qi4
+    question: fip:FIP-Question-A1.1-MD
+    uses: [http://purl.org/np/RAszH6lU-Zc3UO7MHPKj1Lb0dmMmaTJrRvQ0jqpXMyFY4#REST]
+  - id: https://w3id.org/np/RASbQXJgHyuVC6HUpTIs0V_sCZa0Hd6ymRs8ZaVkzyrOE/declaration
+    nanopublication: https://w3id.org/np/RASbQXJgHyuVC6HUpTIs0V_sCZa0Hd6ymRs8ZaVkzyrOE
+    question: fip:FIP-Question-A1.1-MD
+    uses: [http://purl.org/np/RAnwFn9lcKK8S2tccnwPZJw-0_hF5N03BL-8BuchPHtvQ#OAI-PMH]
+  - id: https://w3id.org/np/RAL08ORGwe0jfGZUDXXw6cK83X9Sd0g8PTJxd0NU7lQLE/declaration
+    nanopublication: https://w3id.org/np/RAL08ORGwe0jfGZUDXXw6cK83X9Sd0g8PTJxd0NU7lQLE
+    question: fip:FIP-Question-A1.2-D
+    uses: [http://purl.org/np/RA63-_ZV5MsUMBGvOTpqpqg3rxn7dSkHD8HOq4f2cdyvc#OPENDATA]
+  - id: https://w3id.org/np/RArBoxA0weiXx87kW3SLU34xhFY-NMnqNpi-bfCL3-DvE/declaration
+    nanopublication: https://w3id.org/np/RArBoxA0weiXx87kW3SLU34xhFY-NMnqNpi-bfCL3-DvE
+    question: fip:FIP-Question-A1.2-D
+    uses: [https://w3id.org/np/RAev60yLKJrodAbXI5cKPXMQ4GruzuEVe9bkFPu4OUQR0/GithubLogin]
+  - id: https://w3id.org/np/RAv42DA-bGRbzjJZrFQqUnbR8CLLTLsEjOOJCBCj-6kT4/declaration
+    nanopublication: https://w3id.org/np/RAv42DA-bGRbzjJZrFQqUnbR8CLLTLsEjOOJCBCj-6kT4
+    question: fip:FIP-Question-A1.2-D
+    uses: [https://w3id.org/np/RAncf2hj1w4rywAclhA_R0vx54K-OJNGdUjyeycfWF6i0#ORCID-AAI]
+  - id: https://w3id.org/np/RAv4dhbDLP3GGSVbwecoZ4H_pSvAqq7IeM4XIjFSKbAy8/declaration
+    nanopublication: https://w3id.org/np/RAv4dhbDLP3GGSVbwecoZ4H_pSvAqq7IeM4XIjFSKbAy8
+    question: fip:FIP-Question-A1.2-MD
+    uses: [https://w3id.org/np/RAncf2hj1w4rywAclhA_R0vx54K-OJNGdUjyeycfWF6i0#ORCID-AAI]
+  - id: https://w3id.org/np/RAvwbs3skeMb9wCYfaVagKVL0EowtvStqds8o7gnR6aAQ/declaration
+    nanopublication: https://w3id.org/np/RAvwbs3skeMb9wCYfaVagKVL0EowtvStqds8o7gnR6aAQ
+    question: fip:FIP-Question-A1.2-MD
+    uses: [https://w3id.org/np/RAev60yLKJrodAbXI5cKPXMQ4GruzuEVe9bkFPu4OUQR0/GithubLogin]
+  - id: https://w3id.org/np/RAzKktKJmU-ZkY_HTChtGnuN-DxZ_Q5hjuM47dseYM_Uk/declaration
+    nanopublication: https://w3id.org/np/RAzKktKJmU-ZkY_HTChtGnuN-DxZ_Q5hjuM47dseYM_Uk
+    question: fip:FIP-Question-A1.2-MD
+    uses: [http://purl.org/np/RA63-_ZV5MsUMBGvOTpqpqg3rxn7dSkHD8HOq4f2cdyvc#OPENDATA]
+  - id: https://w3id.org/np/RATwwjCQ_uZ2kQMhno0RNQoQTQe1QLV1butZq59zl93ro/declaration
+    nanopublication: https://w3id.org/np/RATwwjCQ_uZ2kQMhno0RNQoQTQe1QLV1butZq59zl93ro
+    question: fip:FIP-Question-A2-metadata-preservation-policy
+    uses: [https://w3id.org/np/RAkz7MWhq2kOVFnmFG45BasszmWpp9IIsoNbowfxPplvA#ZMPP]
+  - id: https://w3id.org/np/RABciweF4FdPfQnqHrV39rjVECj-zWWqeLcpqfzMsIT6s/declaration
+    nanopublication: https://w3id.org/np/RABciweF4FdPfQnqHrV39rjVECj-zWWqeLcpqfzMsIT6s
+    question: fip:FIP-Question-F1-D
+    uses: [http://purl.org/np/RAnAWGdeI_1GGmDAqv-vZjby5XqbL2ZujNz1vgwK_6cRI#DOI]
+  - id: https://w3id.org/np/RAGl5aDTFHM24gXvWd0y2TR4YwQFH3edN1vWEMLb8Uz_U/declaration
+    nanopublication: https://w3id.org/np/RAGl5aDTFHM24gXvWd0y2TR4YwQFH3edN1vWEMLb8Uz_U
+    question: fip:FIP-Question-F1-D
+    uses: [http://purl.org/np/RATn3tHBlRq3NMNC67hGGrwX4v18uhr7uaBwRT1krJEHs#DataCite_DOI_Resolution_Service]
+  - id: https://w3id.org/np/RAJ6k3IdS5qRhHxlRo44ThU1qXR2Bg2nyhMF2FEo7Dswg/declaration
+    nanopublication: https://w3id.org/np/RAJ6k3IdS5qRhHxlRo44ThU1qXR2Bg2nyhMF2FEo7Dswg
+    question: fip:FIP-Question-F1-D
+    uses: [https://doi.org/10.25504/FAIRsharing.mtjvme]
+  - id: https://w3id.org/np/RARqX64e489uN7WgCBCC-9Vd1Q03mQ2xrHNSAcbavc0BM/declaration
+    nanopublication: https://w3id.org/np/RARqX64e489uN7WgCBCC-9Vd1Q03mQ2xrHNSAcbavc0BM
+    question: fip:FIP-Question-F1-MD
+    uses: [http://purl.org/np/RAjVxRNP49c46sqVOKYpn_xJAo1GvBOUfTPiSO0uIbmfk#Crossref]
+  - id: https://w3id.org/np/RAeCWS2CLaAXOIo0ucB2W3WxU4a3kAYgRYFRFLwaYGifU/declaration
+    nanopublication: https://w3id.org/np/RAeCWS2CLaAXOIo0ucB2W3WxU4a3kAYgRYFRFLwaYGifU
+    question: fip:FIP-Question-F1-MD
+    uses: [http://purl.org/np/RATn3tHBlRq3NMNC67hGGrwX4v18uhr7uaBwRT1krJEHs#DataCite_DOI_Resolution_Service]
+  - id: https://w3id.org/np/RAnAXjk8bqCRNVOMFnaDBnJ9Y18jXlLx5gd7UxvZ35MR0/declaration
+    nanopublication: https://w3id.org/np/RAnAXjk8bqCRNVOMFnaDBnJ9Y18jXlLx5gd7UxvZ35MR0
+    question: fip:FIP-Question-F1-MD
+    uses: [http://purl.org/np/RAnAWGdeI_1GGmDAqv-vZjby5XqbL2ZujNz1vgwK_6cRI#DOI]
+  - id: https://w3id.org/np/RAtWQyW-5qU4rV7LpE5yxVpKag5TNFbEjlaPEVtKnbmmc/declaration
+    nanopublication: https://w3id.org/np/RAtWQyW-5qU4rV7LpE5yxVpKag5TNFbEjlaPEVtKnbmmc
+    question: fip:FIP-Question-F1-MD
+    uses: [https://doi.org/10.25504/FAIRsharing.mtjvme]
+  - id: https://w3id.org/np/RA085QMEhV8UidzaVBeURQHWd-gOXN_HlYYYZ-YnsZbWk/declaration
+    nanopublication: https://w3id.org/np/RA085QMEhV8UidzaVBeURQHWd-gOXN_HlYYYZ-YnsZbWk
+    question: fip:FIP-Question-F2
+    plans: [https://w3id.org/np/RAQy_EWHjCh-ARWWzc44pR1JeFiIxFQyNYNt-_IyflkQM#RO-Crate]
+    replaces: [https://fairsharing.org/fairsharing_records/3517]
+  - id: https://w3id.org/np/RAY1vdN_K2yGf2wU8I2B8duTJT7EhgcySh_6b8WS8IHSs/declaration
+    nanopublication: https://w3id.org/np/RAY1vdN_K2yGf2wU8I2B8duTJT7EhgcySh_6b8WS8IHSs
+    question: fip:FIP-Question-F2
+    plans: [https://w3id.org/np/RAQy_EWHjCh-ARWWzc44pR1JeFiIxFQyNYNt-_IyflkQM#RO-Crate]
+    replaces: [https://w3id.org/np/RAXKj086gOTnOBnbQShZIh7Stz6ahqaWRKxf3dMq6M2oM#Schema.org]
+  - id: https://w3id.org/np/RAe_1u9PZOYvLsq2gM0l2KMvf8F8R-iBH5UOrEqCpmbLA/declaration
+    nanopublication: https://w3id.org/np/RAe_1u9PZOYvLsq2gM0l2KMvf8F8R-iBH5UOrEqCpmbLA
+    question: fip:FIP-Question-F2
+    uses: [http://purl.org/np/RAko0U2Q8boW-drM8t11DcbX6Ixu2mcSQf-2BrM07geIQ#datacite_metadata_scheme]
+  - id: https://w3id.org/np/RA63HvsiOksmGd6yg43rYz2kV9cy5--tTBWHqnvuyu8LI/declaration
+    nanopublication: https://w3id.org/np/RA63HvsiOksmGd6yg43rYz2kV9cy5--tTBWHqnvuyu8LI
+    question: fip:FIP-Question-F3
+    uses: [http://purl.org/np/RA6roi86ztkS2GF7WbbFpLvhmJCCEA7AByx6M9fJfZVZs#fsp]
+  - id: https://w3id.org/np/RAzNgSkmwGTiLNHflR2CsxGe5Lwo3cTXa2nLqqqXWeSTM/declaration
+    nanopublication: https://w3id.org/np/RAzNgSkmwGTiLNHflR2CsxGe5Lwo3cTXa2nLqqqXWeSTM
+    question: fip:FIP-Question-F3
+    uses: [https://w3id.org/np/RAQy_EWHjCh-ARWWzc44pR1JeFiIxFQyNYNt-_IyflkQM#RO-Crate]
+  - id: https://w3id.org/np/RARbZsB6BlThyTFHQ08qaTvJzD5oqXMHlO4Qg8XtdCaAE/declaration
+    nanopublication: https://w3id.org/np/RARbZsB6BlThyTFHQ08qaTvJzD5oqXMHlO4Qg8XtdCaAE
+    question: fip:FIP-Question-F4-D
+    uses: [http://purl.org/np/RAQKRYjUrndhJAbsgnuhr1Z3DecqtWVl1qUTC2cPpyLDY#Zenodo]
+  - id: https://w3id.org/np/RAXK9OBY2dkkgJwyevFSaKvZ4czsrR-EKjkWtn_EtP92M/declaration
+    nanopublication: https://w3id.org/np/RAXK9OBY2dkkgJwyevFSaKvZ4czsrR-EKjkWtn_EtP92M
+    question: fip:FIP-Question-F4-D
+    uses: [https://doi.org/10.25504/FAIRsharing.mtjvme]
+  - id: https://w3id.org/np/RADwe9d2naB-faZGND7PxUeFurVUUdmMmsCcsxk1OyTSE/declaration
+    nanopublication: https://w3id.org/np/RADwe9d2naB-faZGND7PxUeFurVUUdmMmsCcsxk1OyTSE
+    question: fip:FIP-Question-F4-MD
+    uses: [https://doi.org/10.25504/FAIRsharing.yknezb]
+  - id: https://w3id.org/np/RAIGHjiofh69Szde7LnEFN0qz95G0orPbABQ97Tirxz1Y/declaration
+    nanopublication: https://w3id.org/np/RAIGHjiofh69Szde7LnEFN0qz95G0orPbABQ97Tirxz1Y
+    question: fip:FIP-Question-F4-MD
+    uses: [https://doi.org/10.25504/FAIRsharing.mtjvme]
+  - id: https://w3id.org/np/RAaa191Pb0amRu5oZ0N-7thxELhlNucU79viJQpnOuQ7c/declaration
+    nanopublication: https://w3id.org/np/RAaa191Pb0amRu5oZ0N-7thxELhlNucU79viJQpnOuQ7c
+    question: fip:FIP-Question-F4-MD
+    uses: [http://purl.org/np/RAQKRYjUrndhJAbsgnuhr1Z3DecqtWVl1qUTC2cPpyLDY#Zenodo]
+  - id: https://w3id.org/np/RA1q-phhNSmBSMm6DQ_62qgRG6eY4uGfT7CLiJVd6FK9w/declaration
+    nanopublication: https://w3id.org/np/RA1q-phhNSmBSMm6DQ_62qgRG6eY4uGfT7CLiJVd6FK9w
+    question: fip:FIP-Question-I1-D
+    uses: [http://purl.org/np/RAcAe-ljg14EaVYyTAMCtNltLR8DW8Bqr3W3Z6f3SmTvM#Turtle]
+  - id: https://w3id.org/np/RA2ml5e7RINEQ0saftcXBeX0hW_wJ5SjStVoZv-peyEQs/declaration
+    nanopublication: https://w3id.org/np/RA2ml5e7RINEQ0saftcXBeX0hW_wJ5SjStVoZv-peyEQs
+    question: fip:FIP-Question-I1-D
+    uses: [http://purl.org/np/RAcNC9zQOEc9RPXD07R91aMNSlYmJR9G4kRT_Pm4FpzkE#CSV]
+  - id: https://w3id.org/np/RAJAOoVN8rly4vyvD_S5SuDaVmuT51GyBVGWwAwvre2a4/declaration
+    nanopublication: https://w3id.org/np/RAJAOoVN8rly4vyvD_S5SuDaVmuT51GyBVGWwAwvre2a4
+    question: fip:FIP-Question-I1-D
+    uses: [http://purl.org/np/RAyw_pe27xoto8fkWHU7X_LjUY8-zJ39weh-7krx8t7FA#R-File-Format]
+  - id: https://w3id.org/np/RAJgWbcrt9ZRbXCx1FFXi2VvluSA0f5ysMtKUt5T__VZc/declaration
+    nanopublication: https://w3id.org/np/RAJgWbcrt9ZRbXCx1FFXi2VvluSA0f5ysMtKUt5T__VZc
+    question: fip:FIP-Question-I1-D
+    uses: [http://purl.org/np/RAQKjgd7Ug9xSo4J0REW_AHGOJyaF9-ydj60nunqQ0qVg#JSON-LD]
+  - id: https://w3id.org/np/RAYtPYEnQKLo4SMzmWhNyKQhDHN80dL5v7mtRAfbCn7s0/declaration
+    nanopublication: https://w3id.org/np/RAYtPYEnQKLo4SMzmWhNyKQhDHN80dL5v7mtRAfbCn7s0
+    question: fip:FIP-Question-I1-D
+    uses: [http://purl.org/np/RAIpnldLlIedp5J7Jcy8pt_X9_YpOez4rO-fHxZl0T96Y#OWL]
+  - id: https://w3id.org/np/RAnYZt7i98c7yjmWHjoObPBAkSlBGa6YG75kTLRQng24o/declaration
+    nanopublication: https://w3id.org/np/RAnYZt7i98c7yjmWHjoObPBAkSlBGa6YG75kTLRQng24o
+    question: fip:FIP-Question-I1-D
+    uses: [http://purl.org/np/RAypIT9C-q0n_Y2tOPqCOM19ETJNWdvNI40rVF11AMoiw#JSON]
+  - id: https://w3id.org/np/RAs1rWJVmDatHZ_dq4v7GntVhjbBoTQd_uhGtPC8awIL4/declaration
+    nanopublication: https://w3id.org/np/RAs1rWJVmDatHZ_dq4v7GntVhjbBoTQd_uhGtPC8awIL4
+    question: fip:FIP-Question-I1-D
+    uses: [http://purl.org/np/RAutRQwoS4d5eLq7eBV1xsnWZ2spDYH4xfhhRzOxSZdhs#RDF]
+  - id: https://w3id.org/np/RAwGaI0zimgcfkE0RhZrTLmFbi_1u-Nd_nFYUAoDZVefk/declaration
+    nanopublication: https://w3id.org/np/RAwGaI0zimgcfkE0RhZrTLmFbi_1u-Nd_nFYUAoDZVefk
+    question: fip:FIP-Question-I1-D
+    uses: [https://w3id.org/np/RAQy_EWHjCh-ARWWzc44pR1JeFiIxFQyNYNt-_IyflkQM#RO-Crate]
+  - id: https://w3id.org/np/RAItGsmhWwxW0pDzoAPBsykVIwUkXc9Tt-7x9nn0WvkfY/declaration
+    nanopublication: https://w3id.org/np/RAItGsmhWwxW0pDzoAPBsykVIwUkXc9Tt-7x9nn0WvkfY
+    question: fip:FIP-Question-I1-MD
+    plans: [http://purl.org/np/RAmB_YG3TWTE-G51xryPusqyWyh2VxDrwF4PKNWMN_tDc#NTriples]
+  - id: https://w3id.org/np/RANNaRdn2zDtWq1wd0D-xInScwwME8mDEomJgf_aLn2W4/declaration
+    nanopublication: https://w3id.org/np/RANNaRdn2zDtWq1wd0D-xInScwwME8mDEomJgf_aLn2W4
+    question: fip:FIP-Question-I1-MD
+    plans: [http://purl.org/np/RAcAe-ljg14EaVYyTAMCtNltLR8DW8Bqr3W3Z6f3SmTvM#Turtle]
+  - id: https://w3id.org/np/RAZiuOJnJI4yWqwcQ5wGGzOe9ZpJ-vzUXIuuvN5MVUjYY/declaration
+    nanopublication: https://w3id.org/np/RAZiuOJnJI4yWqwcQ5wGGzOe9ZpJ-vzUXIuuvN5MVUjYY
+    question: fip:FIP-Question-I1-MD
+    uses: [http://purl.org/np/RAQKjgd7Ug9xSo4J0REW_AHGOJyaF9-ydj60nunqQ0qVg#JSON-LD]
+  - id: https://w3id.org/np/RAisaG3JPvqgLDe75pC8Q4UxdsNoK-4sluH7H4ljqLMw4/declaration
+    nanopublication: https://w3id.org/np/RAisaG3JPvqgLDe75pC8Q4UxdsNoK-4sluH7H4ljqLMw4
+    question: fip:FIP-Question-I1-MD
+    uses: [http://purl.org/np/RAypIT9C-q0n_Y2tOPqCOM19ETJNWdvNI40rVF11AMoiw#JSON]
+  - id: https://w3id.org/np/RAS3Q0M7zymoyldQEtVn7iaCQuCWFWxItCWHrIWxG0PcI/declaration
+    nanopublication: https://w3id.org/np/RAS3Q0M7zymoyldQEtVn7iaCQuCWFWxItCWHrIWxG0PcI
+    question: fip:FIP-Question-I2-D
+    uses: [https://doi.org/10.25504/FAIRsharing.6xq0ee]
+  - id: https://w3id.org/np/RAT-SzAhFixxE6neCT6HyJ39s1CbWDc8toMKDotzIk9BA/declaration
+    nanopublication: https://w3id.org/np/RAT-SzAhFixxE6neCT6HyJ39s1CbWDc8toMKDotzIk9BA
+    question: fip:FIP-Question-I2-D
+    uses: [https://w3id.org/np/RAPNgQSBTCvTZFkscxMdUvcCqTWMQN-icClHjdRNOQMPw#NCBI-Taxonomy]
+  - id: https://w3id.org/np/RAWERqwLebk7fMGnnjCJV4MJeq2K3_UL5Xi3nb37B_3eg/declaration
+    nanopublication: https://w3id.org/np/RAWERqwLebk7fMGnnjCJV4MJeq2K3_UL5Xi3nb37B_3eg
+    question: fip:FIP-Question-I2-D
+    uses: [http://purl.org/np/RAPqwCxwS40FF464D0fQd5t-eAe0Ye7DJj9Vr6U1IZ6N8#NCIt]
+  - id: https://w3id.org/np/RAWyMEZ9wn2qagePNpcNZxB-pR6QivvCTJ-l9FPingahE/declaration
+    nanopublication: https://w3id.org/np/RAWyMEZ9wn2qagePNpcNZxB-pR6QivvCTJ-l9FPingahE
+    question: fip:FIP-Question-I2-D
+    uses: [https://w3id.org/np/RA0DJs53g4suaKVxKKZtyT9391GI9tohZ_6ZAqUo-_OLI#IAOPO]
+  - id: https://w3id.org/np/RAzgu66fuI_72T2sED9xFdH5KdeYcnEm8BN3Vq8l-m2dw/declaration
+    nanopublication: https://w3id.org/np/RAzgu66fuI_72T2sED9xFdH5KdeYcnEm8BN3Vq8l-m2dw
+    question: fip:FIP-Question-I2-D
+    uses: [https://doi.org/10.25504/FAIRsharing.a6r7zs]
+  - id: https://w3id.org/np/RA1fBx9NDOkxn7vM5bwNvO0fs5JvrsaCeyg8Llr6OkRO8/declaration
+    nanopublication: https://w3id.org/np/RA1fBx9NDOkxn7vM5bwNvO0fs5JvrsaCeyg8Llr6OkRO8
+    question: fip:FIP-Question-I2-MD
+    uses: [https://w3id.org/np/RAp6se1m1-5iHNusulzov4Tglz1GP9ObzXMkE2c2uGrNM/CLO]
+  - id: https://w3id.org/np/RA5Ab60x4zhfc7EHeOZ0yqGldZRJbGQwM51Dd1uekhLhs/declaration
+    nanopublication: https://w3id.org/np/RA5Ab60x4zhfc7EHeOZ0yqGldZRJbGQwM51Dd1uekhLhs
+    question: fip:FIP-Question-I2-MD
+    uses: [https://w3id.org/np/RAo7TljCga3GzGP-f9t309hIiUaFh2mHpXWQW_kPbOlFs/SPDX-Licenses]
+  - id: https://w3id.org/np/RAFaCOu7G_uiiZ8ajRh_ltVFIWGcyfPR-gTSvN_AWGbYk/declaration
+    nanopublication: https://w3id.org/np/RAFaCOu7G_uiiZ8ajRh_ltVFIWGcyfPR-gTSvN_AWGbYk
+    question: fip:FIP-Question-I2-MD
+    uses: [http://purl.org/np/RATt4Su6Nt6dP4JShHtWnxp2s8-lIB-C3qVmoJih2A5nQ#CVCL]
+  - id: https://w3id.org/np/RAORvAYutzT03DalFIL_mXJZsYs2msZsxZpJ5rNOEz3Ak/declaration
+    nanopublication: https://w3id.org/np/RAORvAYutzT03DalFIL_mXJZsYs2msZsxZpJ5rNOEz3Ak
+    question: fip:FIP-Question-I2-MD
+    uses: [https://w3id.org/np/RAaPPAH6FI8lP5Nhd2XqG6F7FFiY22a9zuNquPZXkIl0k/DataCiteVoc]
+  - id: https://w3id.org/np/RATMNn9LtIGw078LyHkOnlw4BSMXCa3DjaHzH5SnPP7iM/declaration
+    nanopublication: https://w3id.org/np/RATMNn9LtIGw078LyHkOnlw4BSMXCa3DjaHzH5SnPP7iM
+    question: fip:FIP-Question-I2-MD
+    uses: [http://purl.org/np/RAt0hUGI9DUyQvTyIorbdbHDHKItMHif6GjSoIYUYvNxM#MeSH]
+  - id: https://w3id.org/np/RAV3NgpE8eduAPKYKg0ayg1EgEeyORIyxO1Zp_jS-i0R4/declaration
+    nanopublication: https://w3id.org/np/RAV3NgpE8eduAPKYKg0ayg1EgEeyORIyxO1Zp_jS-i0R4
+    question: fip:FIP-Question-I2-MD
+    uses: [https://w3id.org/np/RAaMfrg-BGQ2si2lAA0giN_F-FQCTyojzfdu2vA7nVMvE#CL]
+  - id: https://w3id.org/np/RAb22ZRX1YTXbhKrfSkil_uZ9xXitcMQrITf8rLLKPg_g/declaration
+    nanopublication: https://w3id.org/np/RAb22ZRX1YTXbhKrfSkil_uZ9xXitcMQrITf8rLLKPg_g
+    question: fip:FIP-Question-I2-MD
+    uses: [https://w3id.org/np/RAgDlYRUxJqhutKuJoJ1SkYKQm5eW1pc3HllrVzGErFug#OBI]
+  - id: https://w3id.org/np/RAcbUiWvxWL1nXLl3qr_Sj3XFfLyo-YPm13vUWwBduzMY/declaration
+    nanopublication: https://w3id.org/np/RAcbUiWvxWL1nXLl3qr_Sj3XFfLyo-YPm13vUWwBduzMY
+    question: fip:FIP-Question-I2-MD
+    uses: [https://doi.org/10.25504/FAIRsharing.6xq0ee]
+  - id: https://w3id.org/np/RAeMkvTX-EDVnNqR7eelxu-_Fd2CU8e3MUKsEyCG046Ps/declaration
+    nanopublication: https://w3id.org/np/RAeMkvTX-EDVnNqR7eelxu-_Fd2CU8e3MUKsEyCG046Ps
+    question: fip:FIP-Question-I2-MD
+    uses: [https://w3id.org/np/RAPNgQSBTCvTZFkscxMdUvcCqTWMQN-icClHjdRNOQMPw#NCBI-Taxonomy]
+  - id: https://w3id.org/np/RAgqlifI12sfj1CiyzHurA_bgYIRYUGhaukKbS8jaEzgI/declaration
+    nanopublication: https://w3id.org/np/RAgqlifI12sfj1CiyzHurA_bgYIRYUGhaukKbS8jaEzgI
+    question: fip:FIP-Question-I2-MD
+    uses: [https://doi.org/10.25504/FAIRsharing.f73143]
+  - id: https://w3id.org/np/RAhNyS1NrKHmvWfg8bcIg9O1LiYOl2XfA2IFq1Tu8a-_A/declaration
+    nanopublication: https://w3id.org/np/RAhNyS1NrKHmvWfg8bcIg9O1LiYOl2XfA2IFq1Tu8a-_A
+    question: fip:FIP-Question-I2-MD
+    uses: [http://purl.org/np/RAGVk8evrODJcvukhw3d74EG_DeKU90r9uyfUlHNAwlOI#eNM]
+  - id: https://w3id.org/np/RAjloan5jM40DgU6RbzsTJl688bWtncJEi8BrECKa6tRw/declaration
+    nanopublication: https://w3id.org/np/RAjloan5jM40DgU6RbzsTJl688bWtncJEi8BrECKa6tRw
+    question: fip:FIP-Question-I2-MD
+    uses: [https://w3id.org/np/RAXKj086gOTnOBnbQShZIh7Stz6ahqaWRKxf3dMq6M2oM#Schema.org]
+  - id: https://w3id.org/np/RAs9KVGTTuOeM0KLhNlxNeXBo4v35XkbUilLIV0d3Jlcg/declaration
+    nanopublication: https://w3id.org/np/RAs9KVGTTuOeM0KLhNlxNeXBo4v35XkbUilLIV0d3Jlcg
+    question: fip:FIP-Question-I2-MD
+    uses: [https://w3id.org/np/RAZ816KUJg3Tjnr9iOWj6HLCKdw8s6bvYBfoCgxXj44sw#ExO]
+  - id: https://w3id.org/np/RAtJlpLxi3DGFONAE74rupf77t-L0CDlnMOFow1jBXHPw/declaration
+    nanopublication: https://w3id.org/np/RAtJlpLxi3DGFONAE74rupf77t-L0CDlnMOFow1jBXHPw
+    question: fip:FIP-Question-I2-MD
+    uses: [http://purl.org/np/RAT8JraaK8NUg89sUA5I8lJd-FyRfDvaDadRRJm_oC_nU#UBERON]
+  - id: https://w3id.org/np/RAyYDpFrt6hoqhUXCI5ZztDiBKtRyoSR35I8ZAQ8tTZfk/declaration
+    nanopublication: https://w3id.org/np/RAyYDpFrt6hoqhUXCI5ZztDiBKtRyoSR35I8ZAQ8tTZfk
+    question: fip:FIP-Question-I2-MD
+    uses: [https://w3id.org/np/RAiHZjVo32RyXg_i777br8u1oT-TW6ul20Xv5HAWszcis#ChEBI]
+  - id: https://w3id.org/np/RA2q8JqPdhXeUu_ehOKkoSO2BGSbGXSPv1AvdbCTIYJB4/declaration
+    nanopublication: https://w3id.org/np/RA2q8JqPdhXeUu_ehOKkoSO2BGSbGXSPv1AvdbCTIYJB4
+    question: fip:FIP-Question-I3-D
+    uses: [https://w3id.org/np/RA0DJs53g4suaKVxKKZtyT9391GI9tohZ_6ZAqUo-_OLI#IAOPO]
+  - id: https://w3id.org/np/RATLk9e3vwBVUxYQlG8G0pHAu0xdfbAf0Ui5gGHIG3nd4/declaration
+    nanopublication: https://w3id.org/np/RATLk9e3vwBVUxYQlG8G0pHAu0xdfbAf0Ui5gGHIG3nd4
+    question: fip:FIP-Question-I3-D
+    uses: [https://w3id.org/np/RAQy_EWHjCh-ARWWzc44pR1JeFiIxFQyNYNt-_IyflkQM#RO-Crate]
+  - id: https://w3id.org/np/RA2dZtNnugcLzVvLugK5m0xzi-T-6pEEKo9vQXNZof3c8/declaration
+    nanopublication: https://w3id.org/np/RA2dZtNnugcLzVvLugK5m0xzi-T-6pEEKo9vQXNZof3c8
+    question: fip:FIP-Question-I3-MD
+    plans: [https://w3id.org/np/RAQy_EWHjCh-ARWWzc44pR1JeFiIxFQyNYNt-_IyflkQM#RO-Crate]
+    replaces: [http://purl.org/np/RAfpqImxNsTJLDAV3ZvcQBOddyZf-Yhl2WHXFpGHOLe-Y#Schema.org_Dataset]
+  - id: https://w3id.org/np/RAOUXdxf8UIoMnixYEzaZrP6daSvl1s--DTrVnCsbYK4k/declaration
+    nanopublication: https://w3id.org/np/RAOUXdxf8UIoMnixYEzaZrP6daSvl1s--DTrVnCsbYK4k
+    question: fip:FIP-Question-I3-MD
+    uses: [https://w3id.org/np/RAQy_EWHjCh-ARWWzc44pR1JeFiIxFQyNYNt-_IyflkQM#RO-Crate]
+  - id: https://w3id.org/np/RAcIxOzda_DexHymty2bKdYhJyWYax2BbFGKB9kQwXJJ8/declaration
+    nanopublication: https://w3id.org/np/RAcIxOzda_DexHymty2bKdYhJyWYax2BbFGKB9kQwXJJ8
+    question: fip:FIP-Question-I3-MD
+    uses: [http://purl.org/np/RAko0U2Q8boW-drM8t11DcbX6Ixu2mcSQf-2BrM07geIQ#datacite_metadata_scheme]
+  - id: https://w3id.org/np/RAuYbyNVdmMPaLHlcWI_A1OB55f-5He4Ni0Hjw-op-_jk/declaration
+    nanopublication: https://w3id.org/np/RAuYbyNVdmMPaLHlcWI_A1OB55f-5He4Ni0Hjw-op-_jk
+    question: fip:FIP-Question-I3-MD
+    uses: [http://purl.org/np/RAnkRRbkigfQpL2ERK1jVqwA9Brwu1GcORfTbfQMWHfC4#PROV-O]
+  - id: https://w3id.org/np/RA14LnhOB4iB9WLKPiDQoHoobMAuXy53zBOdZCwu5dULw/declaration
+    nanopublication: https://w3id.org/np/RA14LnhOB4iB9WLKPiDQoHoobMAuXy53zBOdZCwu5dULw
+    question: fip:FIP-Question-R1.1-D
+    uses: [http://purl.org/np/RAEEcqbP_ghoZdqL-qsrjYp3YREEZMKuXb4t7xSGnIov8#CC-BY-SA-4.0]
+  - id: https://w3id.org/np/RAFaOvQtl_-Fc5DVILjrIyYRqOP1o1HOmLNAQ1w9R9xlQ/declaration
+    nanopublication: https://w3id.org/np/RAFaOvQtl_-Fc5DVILjrIyYRqOP1o1HOmLNAQ1w9R9xlQ
+    question: fip:FIP-Question-R1.1-D
+    uses: [http://purl.org/np/RAQ__sGdY_Qc7l1O_zmn4nr-pMBOxKU04Ur9s998rS6Fc#CC-BY-4.0]
+  - id: https://w3id.org/np/RAJsSOWHHWC2hpGSLrSBbe0g7_rKIWZfZnvWr_6t39CNM/declaration
+    nanopublication: https://w3id.org/np/RAJsSOWHHWC2hpGSLrSBbe0g7_rKIWZfZnvWr_6t39CNM
+    question: fip:FIP-Question-R1.1-D
+    uses: [http://purl.org/np/RAq55jS4TCF-u0HLARDjWevzMv8k-NY7737bSJVzRAY2w#CC0-1.0]
+  - id: https://w3id.org/np/RAf5I1v2twDfw0W2TxDVh6xGrsacMGlqsm7RHdXzdVcAQ/declaration
+    nanopublication: https://w3id.org/np/RAf5I1v2twDfw0W2TxDVh6xGrsacMGlqsm7RHdXzdVcAQ
+    question: fip:FIP-Question-R1.1-D
+    uses: [http://purl.org/np/RAsHps5X17EiVP-ByVsvIqn3rKwP64PFqiH1IWY4Pe5i4#CC-BY-NC-ND-4.0]
+  - id: https://w3id.org/np/RA9nsE7Rdo42Xnc4WJstxnneDNDQMGBUGR4NTcNMwhQvE/declaration
+    nanopublication: https://w3id.org/np/RA9nsE7Rdo42Xnc4WJstxnneDNDQMGBUGR4NTcNMwhQvE
+    question: fip:FIP-Question-R1.1-MD
+    uses: [http://purl.org/np/RAQ__sGdY_Qc7l1O_zmn4nr-pMBOxKU04Ur9s998rS6Fc#CC-BY-4.0]
+  - id: https://w3id.org/np/RAqRwCxqWBX4UE5lTWkgPSZ5nETUtCmLHi5dUgxTFyt3w/declaration
+    nanopublication: https://w3id.org/np/RAqRwCxqWBX4UE5lTWkgPSZ5nETUtCmLHi5dUgxTFyt3w
+    question: fip:FIP-Question-R1.1-MD
+    uses: [http://purl.org/np/RAq55jS4TCF-u0HLARDjWevzMv8k-NY7737bSJVzRAY2w#CC0-1.0]
+  - id: https://w3id.org/np/RA31H2setMYE2wovxsavMspS0dJINQYDxPwo12MQaxjBk/declaration
+    nanopublication: https://w3id.org/np/RA31H2setMYE2wovxsavMspS0dJINQYDxPwo12MQaxjBk
+    question: fip:FIP-Question-R1.2-D
+    uses: [https://w3id.org/np/RABXCF58P5ZJ6B0IBDUXa-32f6n3jDbrs0Z3ZK5hq1w8Y#ToxTemp]
+  - id: https://w3id.org/np/RA3WfYDZBH9o0-TVt5wgT90gqXxW-FZXvAFvfLuvqXRGc/declaration
+    nanopublication: https://w3id.org/np/RA3WfYDZBH9o0-TVt5wgT90gqXxW-FZXvAFvfLuvqXRGc
+    question: fip:FIP-Question-R1.2-D
+    uses: [http://purl.org/np/RAko0U2Q8boW-drM8t11DcbX6Ixu2mcSQf-2BrM07geIQ#datacite_metadata_scheme]
+  - id: https://w3id.org/np/RAK7UqX4XpgqTRlVwoVY_QfzIf3zV7eHSXZ9LTLx8PeB4/declaration
+    nanopublication: https://w3id.org/np/RAK7UqX4XpgqTRlVwoVY_QfzIf3zV7eHSXZ9LTLx8PeB4
+    question: fip:FIP-Question-R1.2-D
+    uses: [http://purl.org/np/RAnkRRbkigfQpL2ERK1jVqwA9Brwu1GcORfTbfQMWHfC4#PROV-O]
+  - id: https://w3id.org/np/RAZhDM0bvCZ2ruLt7u2cmOzAVH6cbEtqARQr2IHycd9T8/declaration
+    nanopublication: https://w3id.org/np/RAZhDM0bvCZ2ruLt7u2cmOzAVH6cbEtqARQr2IHycd9T8
+    question: fip:FIP-Question-R1.2-D
+    uses: [https://w3id.org/np/RAQy_EWHjCh-ARWWzc44pR1JeFiIxFQyNYNt-_IyflkQM#RO-Crate]
+  - id: https://w3id.org/np/RADGrIqj2p7cb-HafJ8TPfJnFeRdXmG_LRmJOX1jko59M/declaration
+    nanopublication: https://w3id.org/np/RADGrIqj2p7cb-HafJ8TPfJnFeRdXmG_LRmJOX1jko59M
+    question: fip:FIP-Question-R1.2-MD
+    uses: [http://purl.org/np/RAko0U2Q8boW-drM8t11DcbX6Ixu2mcSQf-2BrM07geIQ#datacite_metadata_scheme]
+  - id: https://w3id.org/np/RAetchs4unjo8vk6cc3abguYbfOrdn0bIamYnNEZ2HXSo/declaration
+    nanopublication: https://w3id.org/np/RAetchs4unjo8vk6cc3abguYbfOrdn0bIamYnNEZ2HXSo
+    question: fip:FIP-Question-R1.2-MD
+    uses: [https://w3id.org/np/RAQy_EWHjCh-ARWWzc44pR1JeFiIxFQyNYNt-_IyflkQM#RO-Crate]
+  - id: https://w3id.org/np/RAq9OMBDB-sxi7sV6won-bX2tm_ZTRKuqgRzXxKS8ha_o/declaration
+    nanopublication: https://w3id.org/np/RAq9OMBDB-sxi7sV6won-bX2tm_ZTRKuqgRzXxKS8ha_o
+    question: fip:FIP-Question-R1.2-MD
+    plans: [https://w3id.org/np/RAQy_EWHjCh-ARWWzc44pR1JeFiIxFQyNYNt-_IyflkQM#RO-Crate]
+    replaces: [http://purl.org/np/RAfpqImxNsTJLDAV3ZvcQBOddyZf-Yhl2WHXFpGHOLe-Y#Schema.org_Dataset]
+  - id: https://w3id.org/np/RAvMdAoyhNeScMUSyjz-eyDcSl7SC_MW6emidGediKi48/declaration
+    nanopublication: https://w3id.org/np/RAvMdAoyhNeScMUSyjz-eyDcSl7SC_MW6emidGediKi48
+    question: fip:FIP-Question-R1.2-MD
+    uses: [http://purl.org/np/RAnkRRbkigfQpL2ERK1jVqwA9Brwu1GcORfTbfQMWHfC4#PROV-O]
+  - id: https://w3id.org/np/RA7xN--pKxkq-7PN5hk4PcYyM65EWnycy131o5RKiwNNs/declaration
+    nanopublication: https://w3id.org/np/RA7xN--pKxkq-7PN5hk4PcYyM65EWnycy131o5RKiwNNs
+    question: fip:FIP-S-Question-F2-Metadata-Editor
+    uses: [https://w3id.org/np/RAuJI417sR3f1u6sMeRXEe3f9Dt4C0rrYR2Obc5mZ14hY/GitHub]
+  - id: https://w3id.org/np/RA5tQAW6QSVzN4fjIZsOfi3K5yJu6LmCzaSf5w_RRit-0/declaration
+    nanopublication: https://w3id.org/np/RA5tQAW6QSVzN4fjIZsOfi3K5yJu6LmCzaSf5w_RRit-0
+    question: fip:FIP-S-Question-FAIR-Practice
+    plans: [https://w3id.org/np/RA3lFrpv_87pMoKp3pQdEemTnUULoMD8AgZVWwVWxtBS4#FAIR_signposting]
+  - id: https://w3id.org/np/RAis7BhLseD3xBd0ebbbiTQYKGxbD0Be3X2B27KZMLpOE/declaration
+    nanopublication: https://w3id.org/np/RAis7BhLseD3xBd0ebbbiTQYKGxbD0Be3X2B27KZMLpOE
+    question: fip:FIP-S-Question-I2-Metadata-Editor
+    uses: [https://w3id.org/np/RAuJI417sR3f1u6sMeRXEe3f9Dt4C0rrYR2Obc5mZ14hY/GitHub]
 
 features:
-  - key: llms
-    name: llms.txt
+  - id: llms
+    label: llms.txt
     class: [AER]
-    ai_convention: llms.txt
+    convention: llms.txt
     where: GET /llms.txt (text/markdown)
-    removed_by: [html_only, no_discovery, no_llms]
-    code: "app.py:265-268, linkeddata/pages.py:258-282"
-    fip: []
-  - key: robots
-    name: robots.txt
+    code: [app.py:265-268, linkeddata/pages.py:258-282]
+    implements:
+      - question: fip:FIP-Question-R1.1-MD
+        resource: http://purl.org/np/RAq55jS4TCF-u0HLARDjWevzMv8k-NY7737bSJVzRAY2w#CC0-1.0
+    declarations: [https://w3id.org/np/RAqRwCxqWBX4UE5lTWkgPSZ5nETUtCmLHi5dUgxTFyt3w/declaration]
+  - id: robots
+    label: robots.txt
     class: [AER]
     where: GET /robots.txt
-    removed_by: [html_only, no_discovery]
-    code: "app.py:243-262"
-    fip: []
-  - key: sitemap
-    name: Sitemap
+    code: [app.py:243-262]
+    implements: []
+    declarations: []
+  - id: sitemap
+    label: Sitemap
     class: [AER]
     where: GET /sitemap.xml
-    removed_by: [html_only, no_discovery]
-    code: "app.py:199-239, app.py:219-231, app.py:200-241, app.py:337-403, app.py:1020-1025, records_api.py:602-639"
-    fip: []
-  - key: well_known
-    name: ".well-known: API catalog (RFC 9727) and VoID"
+    code: [app.py:199-239, app.py:219-231, app.py:200-241, app.py:337-403, app.py:1020-1025, routes/records_api.py:602-639]
+    implements: []
+    declarations: []
+  - id: well_known
+    label: ".well-known: API catalog (RFC 9727) and VoID"
     class: [FER, AER]
-    ai_convention: RFC 9727 API catalog (/.well-known/api-catalog)
+    convention: RFC 9727 API catalog (/.well-known/api-catalog)
     where: /.well-known/api-catalog (linkset) and /.well-known/void (Turtle)
-    removed_by: [html_only, no_discovery]
-    code: "app.py:1173-1200, linkeddata/void.py:89-106"
-    fip: []
-  - key: link_header
-    name: HTTP Link headers (FAIR Signposting and API links)
+    code: [app.py:1173-1200, linkeddata/void.py:89-106]
+    implements:
+      - question: fip:FIP-Question-I1-MD
+        resource: http://purl.org/np/RAcAe-ljg14EaVYyTAMCtNltLR8DW8Bqr3W3Z6f3SmTvM#Turtle
+      - question: fip:FIP-Question-R1.1-MD
+        resource: http://purl.org/np/RAq55jS4TCF-u0HLARDjWevzMv8k-NY7737bSJVzRAY2w#CC0-1.0
+    declarations: [https://w3id.org/np/RANNaRdn2zDtWq1wd0D-xInScwwME8mDEomJgf_aLn2W4/declaration, https://w3id.org/np/RAqRwCxqWBX4UE5lTWkgPSZ5nETUtCmLHi5dUgxTFyt3w/declaration]
+  - id: link_header
+    label: HTTP Link headers (FAIR Signposting and API links)
     class: [FER, AER]
-    ai_convention: "API discovery links: rel=service-desc, service-doc, api-catalog"
-    where: "Record pages and their formats; /api/*; /; the RO-Crate"
-    removed_by: [html_only, no_discovery]
-    code: "app.py:1079-1103, app.py:1203-1214, app.py:1067, app.py:1063-1065"
-    fip:
-      - question: F3
-        label: FAIR Signposting
-        fer: http://purl.org/np/RA6roi86ztkS2GF7WbbFpLvhmJCCEA7AByx6M9fJfZVZs#fsp
-        status: [current]
-        declarations: [https://w3id.org/np/RA63HvsiOksmGd6yg43rYz2kV9cy5--tTBWHqnvuyu8LI]
-      - question: FAIR-Practice
-        label: FAIR Signposting
-        fer: https://w3id.org/np/RA3lFrpv_87pMoKp3pQdEemTnUULoMD8AgZVWwVWxtBS4#FAIR_signposting
-        status: [planned]
-        declarations: [https://w3id.org/np/RA5tQAW6QSVzN4fjIZsOfi3K5yJu6LmCzaSf5w_RRit-0]
-  - key: agent_line
-    name: Line for agents at the foot of each HTML page
+    convention: "API discovery links: rel=service-desc, service-doc, api-catalog"
+    where: Record pages and their formats; /api/*; /; the RO-Crate
+    code: [app.py:1079-1103, app.py:1203-1214, app.py:1067, app.py:1063-1065]
+    implements:
+      - question: fip:FIP-Question-F3
+        resource: http://purl.org/np/RA6roi86ztkS2GF7WbbFpLvhmJCCEA7AByx6M9fJfZVZs#fsp
+      - question: fip:FIP-S-Question-FAIR-Practice
+        resource: https://w3id.org/np/RA3lFrpv_87pMoKp3pQdEemTnUULoMD8AgZVWwVWxtBS4#FAIR_signposting
+      - question: fip:FIP-Question-I3-MD
+        resource: http://purl.org/np/RAfpqImxNsTJLDAV3ZvcQBOddyZf-Yhl2WHXFpGHOLe-Y#Schema.org_Dataset
+      - question: fip:FIP-Question-R1.1-MD
+        resource: http://purl.org/np/RAq55jS4TCF-u0HLARDjWevzMv8k-NY7737bSJVzRAY2w#CC0-1.0
+    declarations: [https://w3id.org/np/RA63HvsiOksmGd6yg43rYz2kV9cy5--tTBWHqnvuyu8LI/declaration, https://w3id.org/np/RA2dZtNnugcLzVvLugK5m0xzi-T-6pEEKo9vQXNZof3c8/declaration, https://w3id.org/np/RAqRwCxqWBX4UE5lTWkgPSZ5nETUtCmLHi5dUgxTFyt3w/declaration, https://w3id.org/np/RA5tQAW6QSVzN4fjIZsOfi3K5yJu6LmCzaSf5w_RRit-0/declaration]
+  - id: agent_line
+    label: Line for agents at the foot of each HTML page
     class: [AER]
-    ai_convention: "Plain-text entry points for agents (<p id=\"agents\">)"
-    where: "<p id=\"agents\"> in the footer of base.html"
-    removed_by: [html_only, no_discovery]
-    code: "templates/base.html:363-368"
-    fip: []
-  - key: jsonld_embed
-    name: Embedded JSON-LD (record-document and case-document)
+    convention: Plain-text entry points for agents (<p id="agents">)
+    where: <p id="agents"> in the footer of base.html
+    code: [templates/base.html:363-368]
+    implements: []
+    declarations: []
+  - id: jsonld_embed
+    label: Embedded JSON-LD (record-document and case-document)
     class: [FER]
-    where: "<script type=\"application/ld+json\" id=\"record-document\"> and a publisher block in the <head> of record pages; id=\"case-document\" on case-study pages"
-    removed_by: [html_only, no_jsonld_embed]
-    code: "base.html:36-44, case_studies/casestudy.html:15, app.py:648, app.py:1129-1147, documents.py:87-131, database/records.py:239-242"
-    fip:
-      - question: F2
-        label: Schema.org
-        fer: https://w3id.org/np/RAXKj086gOTnOBnbQShZIh7Stz6ahqaWRKxf3dMq6M2oM#Schema.org
-        status: [to be replaced]
-        declarations: [https://w3id.org/np/RAY1vdN_K2yGf2wU8I2B8duTJT7EhgcySh_6b8WS8IHSs]
-        also_in: [alternates, api]
-      - question: I1-MD
-        label: "JSON-LD | JavaScript Object Notation for Linking Data"
-        fer: http://purl.org/np/RAQKjgd7Ug9xSo4J0REW_AHGOJyaF9-ydj60nunqQ0qVg#JSON-LD
-        status: [current]
-        declarations: [https://w3id.org/np/RAZiuOJnJI4yWqwcQ5wGGzOe9ZpJ-vzUXIuuvN5MVUjYY]
-        also_in: [alternates, api]
-      - question: I2-MD
-        label: Schema.org
-        fer: https://w3id.org/np/RAXKj086gOTnOBnbQShZIh7Stz6ahqaWRKxf3dMq6M2oM#Schema.org
-        status: [current]
-        declarations: [https://w3id.org/np/RAjloan5jM40DgU6RbzsTJl688bWtncJEi8BrECKa6tRw]
-        also_in: [alternates, api]
-      - question: I3-MD
-        label: Schema.org Dataset
-        fer: http://purl.org/np/RAfpqImxNsTJLDAV3ZvcQBOddyZf-Yhl2WHXFpGHOLe-Y#Schema.org_Dataset
-        status: [to be replaced]
-        declarations: [https://w3id.org/np/RA2dZtNnugcLzVvLugK5m0xzi-T-6pEEKo9vQXNZof3c8]
-        also_in: [alternates, api, link_header]
-  - key: alternates
-    name: "Other formats of a page (content negotiation, .jsonld/.ttl/.nt, kind files)"
+    where: <script type="application/ld+json" id="record-document"> and a publisher block in the <head> of record pages; id="case-document" on case-study pages
+    code: [templates/base.html:36-44, templates/case_studies/casestudy.html:15, app.py:648, app.py:1129-1147, linkeddata/documents.py:87-131, database/records.py:239-242]
+    implements:
+      - question: fip:FIP-Question-F2
+        resource: https://w3id.org/np/RAXKj086gOTnOBnbQShZIh7Stz6ahqaWRKxf3dMq6M2oM#Schema.org
+      - question: fip:FIP-Question-I1-MD
+        resource: http://purl.org/np/RAQKjgd7Ug9xSo4J0REW_AHGOJyaF9-ydj60nunqQ0qVg#JSON-LD
+      - question: fip:FIP-Question-I2-MD
+        resource: https://w3id.org/np/RAXKj086gOTnOBnbQShZIh7Stz6ahqaWRKxf3dMq6M2oM#Schema.org
+      - question: fip:FIP-Question-I3-MD
+        resource: http://purl.org/np/RAfpqImxNsTJLDAV3ZvcQBOddyZf-Yhl2WHXFpGHOLe-Y#Schema.org_Dataset
+      - question: fip:FIP-Question-R1.2-MD
+        resource: http://purl.org/np/RAfpqImxNsTJLDAV3ZvcQBOddyZf-Yhl2WHXFpGHOLe-Y#Schema.org_Dataset
+    declarations: [https://w3id.org/np/RAY1vdN_K2yGf2wU8I2B8duTJT7EhgcySh_6b8WS8IHSs/declaration, https://w3id.org/np/RAZiuOJnJI4yWqwcQ5wGGzOe9ZpJ-vzUXIuuvN5MVUjYY/declaration, https://w3id.org/np/RAjloan5jM40DgU6RbzsTJl688bWtncJEi8BrECKa6tRw/declaration, https://w3id.org/np/RA2dZtNnugcLzVvLugK5m0xzi-T-6pEEKo9vQXNZof3c8/declaration, https://w3id.org/np/RAq9OMBDB-sxi7sV6won-bX2tm_ZTRKuqgRzXxKS8ha_o/declaration]
+  - id: alternates
+    label: "Other formats of a page (content negotiation, .jsonld/.ttl/.nt, kind files)"
     class: [FER]
     where: "Every record page address, by ending or Accept header; kind files /tools.ttl etc.; / gives VoID"
-    removed_by: [html_only, no_alternates]
-    code: "app.py:946, records_api.py:29, base.html:15-17, records/_data_links.html:1-10"
-    fip:
-      - question: I1-MD
-        label: Turtle Format
-        fer: http://purl.org/np/RAcAe-ljg14EaVYyTAMCtNltLR8DW8Bqr3W3Z6f3SmTvM#Turtle
-        status: [planned]
-        declarations: [https://w3id.org/np/RANNaRdn2zDtWq1wd0D-xInScwwME8mDEomJgf_aLn2W4]
-        also_in: [api, well_known]
-      - question: I1-MD
-        label: N-Triples format
-        fer: http://purl.org/np/RAmB_YG3TWTE-G51xryPusqyWyh2VxDrwF4PKNWMN_tDc#NTriples
-        status: [planned]
-        declarations: [https://w3id.org/np/RAItGsmhWwxW0pDzoAPBsykVIwUkXc9Tt-7x9nn0WvkfY]
-        also_in: [api]
-  - key: markdown
-    name: Markdown pages
+    code: [app.py:946, routes/records_api.py:29, templates/base.html:15-17, templates/records/_data_links.html:1-10]
+    implements:
+      - question: fip:FIP-Question-F2
+        resource: https://w3id.org/np/RAXKj086gOTnOBnbQShZIh7Stz6ahqaWRKxf3dMq6M2oM#Schema.org
+      - question: fip:FIP-Question-I1-MD
+        resource: http://purl.org/np/RAQKjgd7Ug9xSo4J0REW_AHGOJyaF9-ydj60nunqQ0qVg#JSON-LD
+      - question: fip:FIP-Question-I2-MD
+        resource: https://w3id.org/np/RAXKj086gOTnOBnbQShZIh7Stz6ahqaWRKxf3dMq6M2oM#Schema.org
+      - question: fip:FIP-Question-I3-MD
+        resource: http://purl.org/np/RAfpqImxNsTJLDAV3ZvcQBOddyZf-Yhl2WHXFpGHOLe-Y#Schema.org_Dataset
+      - question: fip:FIP-Question-I1-MD
+        resource: http://purl.org/np/RAcAe-ljg14EaVYyTAMCtNltLR8DW8Bqr3W3Z6f3SmTvM#Turtle
+      - question: fip:FIP-Question-I1-MD
+        resource: http://purl.org/np/RAmB_YG3TWTE-G51xryPusqyWyh2VxDrwF4PKNWMN_tDc#NTriples
+    declarations: [https://w3id.org/np/RAY1vdN_K2yGf2wU8I2B8duTJT7EhgcySh_6b8WS8IHSs/declaration, https://w3id.org/np/RAItGsmhWwxW0pDzoAPBsykVIwUkXc9Tt-7x9nn0WvkfY/declaration, https://w3id.org/np/RANNaRdn2zDtWq1wd0D-xInScwwME8mDEomJgf_aLn2W4/declaration, https://w3id.org/np/RAZiuOJnJI4yWqwcQ5wGGzOe9ZpJ-vzUXIuuvN5MVUjYY/declaration, https://w3id.org/np/RAjloan5jM40DgU6RbzsTJl688bWtncJEi8BrECKa6tRw/declaration, https://w3id.org/np/RA2dZtNnugcLzVvLugK5m0xzi-T-6pEEKo9vQXNZof3c8/declaration]
+  - id: markdown
+    label: Markdown pages
     class: [AER]
-    ai_convention: "Markdown versions of pages (.md, Accept text/markdown)"
+    convention: "Markdown versions of pages (.md, Accept text/markdown)"
     where: <page>.md or Accept text/markdown on pages and on the API (record and listing)
-    removed_by: [html_only, no_alternates, no_markdown]
-    code: "app.py:1012-1015, records_api.py:57-63, pages.py:140-196, base.html:18-20"
-    fip: []
-  - key: openapi
-    name: OpenAPI description and Swagger UI
+    code: [app.py:1012-1015, routes/records_api.py:57-63, linkeddata/pages.py:140-196, templates/base.html:18-20]
+    implements: []
+    declarations: []
+  - id: openapi
+    label: OpenAPI description and Swagger UI
     class: [AER]
-    ai_convention: OpenAPI service description (Link rel=service-desc)
+    convention: OpenAPI service description (Link rel=service-desc)
     where: /api/docs/openapi.json and /api/docs/
-    removed_by: [no_openapi]
-    code: "records_api.py:1051-1089, records_api.py:66-85, app.py:1206-1208"
-    fip: []
-  - key: api
-    name: REST API
+    code: [routes/records_api.py:1051-1089, routes/records_api.py:66-85, app.py:1206-1208]
+    implements: []
+    declarations: []
+  - id: api
+    label: REST API
     class: [FER]
     where: "/api/* (blueprint url_prefix=/api, records_api.py:88)"
-    removed_by: [html_only, no_api]
-    fip:
-      - question: A1.1-D
-        label: "REST | Representational state transfer"
-        fer: http://purl.org/np/RAszH6lU-Zc3UO7MHPKj1Lb0dmMmaTJrRvQ0jqpXMyFY4#REST
-        status: [current]
-        declarations: [https://w3id.org/np/RAO2u8jf3Hn15qa--fiYn2QU4rYeipXQSwqTWM-Jf3CMc]
-      - question: A1.1-MD
-        label: "REST | Representational state transfer"
-        fer: http://purl.org/np/RAszH6lU-Zc3UO7MHPKj1Lb0dmMmaTJrRvQ0jqpXMyFY4#REST
-        status: [current]
-        declarations: [https://w3id.org/np/RAOS1n9Qn5c_knDmLUIhRlRqVDkFTjaWfcWlXCBg_3Qi4]
-  - key: api_search
-    name: API search
+    implements:
+      - question: fip:FIP-Question-F2
+        resource: https://w3id.org/np/RAXKj086gOTnOBnbQShZIh7Stz6ahqaWRKxf3dMq6M2oM#Schema.org
+      - question: fip:FIP-Question-I1-MD
+        resource: http://purl.org/np/RAQKjgd7Ug9xSo4J0REW_AHGOJyaF9-ydj60nunqQ0qVg#JSON-LD
+      - question: fip:FIP-Question-I2-MD
+        resource: https://w3id.org/np/RAXKj086gOTnOBnbQShZIh7Stz6ahqaWRKxf3dMq6M2oM#Schema.org
+      - question: fip:FIP-Question-I3-MD
+        resource: http://purl.org/np/RAfpqImxNsTJLDAV3ZvcQBOddyZf-Yhl2WHXFpGHOLe-Y#Schema.org_Dataset
+      - question: fip:FIP-Question-I1-MD
+        resource: http://purl.org/np/RAcAe-ljg14EaVYyTAMCtNltLR8DW8Bqr3W3Z6f3SmTvM#Turtle
+      - question: fip:FIP-Question-I1-MD
+        resource: http://purl.org/np/RAmB_YG3TWTE-G51xryPusqyWyh2VxDrwF4PKNWMN_tDc#NTriples
+      - question: fip:FIP-Question-A1.1-D
+        resource: http://purl.org/np/RAszH6lU-Zc3UO7MHPKj1Lb0dmMmaTJrRvQ0jqpXMyFY4#REST
+      - question: fip:FIP-Question-A1.1-MD
+        resource: http://purl.org/np/RAszH6lU-Zc3UO7MHPKj1Lb0dmMmaTJrRvQ0jqpXMyFY4#REST
+    declarations: [https://w3id.org/np/RAO2u8jf3Hn15qa--fiYn2QU4rYeipXQSwqTWM-Jf3CMc/declaration, https://w3id.org/np/RAOS1n9Qn5c_knDmLUIhRlRqVDkFTjaWfcWlXCBg_3Qi4/declaration, https://w3id.org/np/RAY1vdN_K2yGf2wU8I2B8duTJT7EhgcySh_6b8WS8IHSs/declaration, https://w3id.org/np/RAItGsmhWwxW0pDzoAPBsykVIwUkXc9Tt-7x9nn0WvkfY/declaration, https://w3id.org/np/RANNaRdn2zDtWq1wd0D-xInScwwME8mDEomJgf_aLn2W4/declaration, https://w3id.org/np/RAZiuOJnJI4yWqwcQ5wGGzOe9ZpJ-vzUXIuuvN5MVUjYY/declaration, https://w3id.org/np/RAjloan5jM40DgU6RbzsTJl688bWtncJEi8BrECKa6tRw/declaration, https://w3id.org/np/RA2dZtNnugcLzVvLugK5m0xzi-T-6pEEKo9vQXNZof3c8/declaration]
+  - id: api_search
+    label: API search
     class: [FER]
-    where: "GET /api/search?text=&of_class=&within=&vocabulary="
-    removed_by: []
-    code: "records_api.py:533-549"
-    fip: []
-  - key: api_facets
-    name: API facets
+    where: GET /api/search?text=&of_class=&within=&vocabulary=
+    code: [routes/records_api.py:533-549]
+    implements: []
+    declarations: []
+  - id: api_facets
+    label: API facets
     class: [FER]
     where: GET /api/<kind>/facets
-    removed_by: []
-    code: "records_api.py:642-655"
-    fip: []
-  - key: api_dump
-    name: API dump
+    code: [routes/records_api.py:642-655]
+    implements: []
+    declarations: []
+  - id: api_dump
+    label: API dump
     class: [FER]
     where: GET /api/dump (records) and /api/dump/terms (terms with labels)
-    removed_by: []
-    code: "records_api.py:843-867, documents.py:137-160, run.py:462-464"
-    fip: []
-  - key: api_shapes
-    name: SHACL shapes
+    code: [routes/records_api.py:843-867, linkeddata/documents.py:137-160, evals/agent_ready/run.py:462-464]
+    implements: []
+    declarations: []
+  - id: api_shapes
+    label: SHACL shapes
     class: [FER]
-    where: "GET /api/shapes.ttl; Link rel=ldp#constrainedBy"
-    removed_by: []
-    code: "records_api.py:869-878, app.py:1088, pages.py:248"
-    fip: []
-  - key: rocrate
-    name: RO-Crate of models
+    where: GET /api/shapes.ttl; Link rel=ldp#constrainedBy
+    code: [routes/records_api.py:869-878, app.py:1088, linkeddata/pages.py:248]
+    implements: []
+    declarations: []
+  - id: rocrate
+    label: RO-Crate of models
     class: [FER]
     where: /<model>/ro-crate-metadata.json and /<model>/ro-crate/ (models only)
-    removed_by: [no_rocrate]
-    code: "app.py:1057-1076, linkeddata/crates.py:15-122, app.py:1086-1087, _data_links.html:7-9"
-    fip:
-      - question: F2
-        label: "RO-Crate | Research Object Crate"
-        fer: https://w3id.org/np/RAQy_EWHjCh-ARWWzc44pR1JeFiIxFQyNYNt-_IyflkQM#RO-Crate
-        status: [planned]
-        declarations: [https://w3id.org/np/RA085QMEhV8UidzaVBeURQHWd-gOXN_HlYYYZ-YnsZbWk, https://w3id.org/np/RAY1vdN_K2yGf2wU8I2B8duTJT7EhgcySh_6b8WS8IHSs]
-      - question: F3
-        label: "RO-Crate | Research Object Crate"
-        fer: https://w3id.org/np/RAQy_EWHjCh-ARWWzc44pR1JeFiIxFQyNYNt-_IyflkQM#RO-Crate
-        status: [current]
-        declarations: [https://w3id.org/np/RAzNgSkmwGTiLNHflR2CsxGe5Lwo3cTXa2nLqqqXWeSTM]
-      - question: I3-MD
-        label: "RO-Crate | Research Object Crate"
-        fer: https://w3id.org/np/RAQy_EWHjCh-ARWWzc44pR1JeFiIxFQyNYNt-_IyflkQM#RO-Crate
-        status: [current, planned]
-        declarations: [https://w3id.org/np/RA2dZtNnugcLzVvLugK5m0xzi-T-6pEEKo9vQXNZof3c8, https://w3id.org/np/RAOUXdxf8UIoMnixYEzaZrP6daSvl1s--DTrVnCsbYK4k]
-      - question: R1.2-D
-        label: "RO-Crate | Research Object Crate"
-        fer: https://w3id.org/np/RAQy_EWHjCh-ARWWzc44pR1JeFiIxFQyNYNt-_IyflkQM#RO-Crate
-        status: [current]
-        declarations: [https://w3id.org/np/RAZhDM0bvCZ2ruLt7u2cmOzAVH6cbEtqARQr2IHycd9T8]
-      - question: R1.2-MD
-        label: "RO-Crate | Research Object Crate"
-        fer: https://w3id.org/np/RAQy_EWHjCh-ARWWzc44pR1JeFiIxFQyNYNt-_IyflkQM#RO-Crate
-        status: [current, planned]
-        declarations: [https://w3id.org/np/RAetchs4unjo8vk6cc3abguYbfOrdn0bIamYnNEZ2HXSo, https://w3id.org/np/RAq9OMBDB-sxi7sV6won-bX2tm_ZTRKuqgRzXxKS8ha_o]
-  - key: profiles
-    name: Published profiles
+    code: [app.py:1057-1076, linkeddata/crates.py:15-122, app.py:1086-1087, templates/records/_data_links.html:7-9]
+    implements:
+      - question: fip:FIP-Question-F2
+        resource: https://w3id.org/np/RAQy_EWHjCh-ARWWzc44pR1JeFiIxFQyNYNt-_IyflkQM#RO-Crate
+      - question: fip:FIP-Question-F3
+        resource: https://w3id.org/np/RAQy_EWHjCh-ARWWzc44pR1JeFiIxFQyNYNt-_IyflkQM#RO-Crate
+      - question: fip:FIP-Question-I3-MD
+        resource: https://w3id.org/np/RAQy_EWHjCh-ARWWzc44pR1JeFiIxFQyNYNt-_IyflkQM#RO-Crate
+      - question: fip:FIP-Question-R1.2-D
+        resource: https://w3id.org/np/RAQy_EWHjCh-ARWWzc44pR1JeFiIxFQyNYNt-_IyflkQM#RO-Crate
+      - question: fip:FIP-Question-R1.2-MD
+        resource: https://w3id.org/np/RAQy_EWHjCh-ARWWzc44pR1JeFiIxFQyNYNt-_IyflkQM#RO-Crate
+    declarations: [https://w3id.org/np/RA085QMEhV8UidzaVBeURQHWd-gOXN_HlYYYZ-YnsZbWk/declaration, https://w3id.org/np/RAY1vdN_K2yGf2wU8I2B8duTJT7EhgcySh_6b8WS8IHSs/declaration, https://w3id.org/np/RAzNgSkmwGTiLNHflR2CsxGe5Lwo3cTXa2nLqqqXWeSTM/declaration, https://w3id.org/np/RA2dZtNnugcLzVvLugK5m0xzi-T-6pEEKo9vQXNZof3c8/declaration, https://w3id.org/np/RAOUXdxf8UIoMnixYEzaZrP6daSvl1s--DTrVnCsbYK4k/declaration, https://w3id.org/np/RAZhDM0bvCZ2ruLt7u2cmOzAVH6cbEtqARQr2IHycd9T8/declaration, https://w3id.org/np/RAetchs4unjo8vk6cc3abguYbfOrdn0bIamYnNEZ2HXSo/declaration, https://w3id.org/np/RAq9OMBDB-sxi7sV6won-bX2tm_ZTRKuqgRzXxKS8ha_o/declaration]
+  - id: profiles
+    label: Published profiles
     class: [FER]
-    where: "/profiles/<name>/<version>[/<file>] (Turtle)"
-    removed_by: [no_conforms_to]
-    code: "app.py:1162-1168, Tool.ttl:14-32"
-    fip: []
-  - key: pid_doi
-    name: DOIs
+    where: /profiles/<name>/<version>[/<file>] (Turtle)
+    code: [app.py:1162-1168, linkeddata/model/v1/profiles/Tool/0.1-DRAFT/Tool.ttl:14-32]
+    implements: []
+    declarations: []
+  - id: pid_doi
+    label: DOIs
     class: [FER]
     where: "schema:identifier and sameAs on publications and datasets (BioStudies 10.6019, Zenodo 10.5281); url/value on data and model parts; tool sameAs FAIRsharing DOI"
-    removed_by: [no_pids]
-    code: "linkeddata/parsers/biostudies.py:220-221, tool.html:226-256, pages.py:672"
-    fip:
-      - question: F1-D
-        label: DataCite DOI Resolution Service
-        fer: http://purl.org/np/RATn3tHBlRq3NMNC67hGGrwX4v18uhr7uaBwRT1krJEHs#DataCite_DOI_Resolution_Service
-        status: [current]
-        declarations: [https://w3id.org/np/RAGl5aDTFHM24gXvWd0y2TR4YwQFH3edN1vWEMLb8Uz_U]
-      - question: F1-D
-        label: "DOI | Digital Object Identifier"
-        fer: http://purl.org/np/RAnAWGdeI_1GGmDAqv-vZjby5XqbL2ZujNz1vgwK_6cRI#DOI
-        status: [current]
-        declarations: [https://w3id.org/np/RABciweF4FdPfQnqHrV39rjVECj-zWWqeLcpqfzMsIT6s]
-      - question: F1-MD
-        label: DataCite DOI Resolution Service
-        fer: http://purl.org/np/RATn3tHBlRq3NMNC67hGGrwX4v18uhr7uaBwRT1krJEHs#DataCite_DOI_Resolution_Service
-        status: [current]
-        declarations: [https://w3id.org/np/RAeCWS2CLaAXOIo0ucB2W3WxU4a3kAYgRYFRFLwaYGifU]
-      - question: F1-MD
-        label: Crossref (DOI)
-        fer: http://purl.org/np/RAjVxRNP49c46sqVOKYpn_xJAo1GvBOUfTPiSO0uIbmfk#Crossref
-        status: [current]
-        declarations: [https://w3id.org/np/RARqX64e489uN7WgCBCC-9Vd1Q03mQ2xrHNSAcbavc0BM]
-      - question: F1-MD
-        label: "DOI | Digital Object Identifier"
-        fer: http://purl.org/np/RAnAWGdeI_1GGmDAqv-vZjby5XqbL2ZujNz1vgwK_6cRI#DOI
-        status: [current]
-        declarations: [https://w3id.org/np/RAnAXjk8bqCRNVOMFnaDBnJ9Y18jXlLx5gd7UxvZ35MR0]
-  - key: pid_orcid
-    name: ORCID iDs
+    code: [linkeddata/parsers/biostudies.py:220-221, templates/tools/tool.html:226-256, linkeddata/pages.py:672]
+    implements:
+      - question: fip:FIP-Question-F1-D
+        resource: http://purl.org/np/RATn3tHBlRq3NMNC67hGGrwX4v18uhr7uaBwRT1krJEHs#DataCite_DOI_Resolution_Service
+      - question: fip:FIP-Question-F1-D
+        resource: http://purl.org/np/RAnAWGdeI_1GGmDAqv-vZjby5XqbL2ZujNz1vgwK_6cRI#DOI
+      - question: fip:FIP-Question-F1-MD
+        resource: http://purl.org/np/RATn3tHBlRq3NMNC67hGGrwX4v18uhr7uaBwRT1krJEHs#DataCite_DOI_Resolution_Service
+      - question: fip:FIP-Question-F1-MD
+        resource: http://purl.org/np/RAjVxRNP49c46sqVOKYpn_xJAo1GvBOUfTPiSO0uIbmfk#Crossref
+      - question: fip:FIP-Question-F1-MD
+        resource: http://purl.org/np/RAnAWGdeI_1GGmDAqv-vZjby5XqbL2ZujNz1vgwK_6cRI#DOI
+    declarations: [https://w3id.org/np/RABciweF4FdPfQnqHrV39rjVECj-zWWqeLcpqfzMsIT6s/declaration, https://w3id.org/np/RAGl5aDTFHM24gXvWd0y2TR4YwQFH3edN1vWEMLb8Uz_U/declaration, https://w3id.org/np/RARqX64e489uN7WgCBCC-9Vd1Q03mQ2xrHNSAcbavc0BM/declaration, https://w3id.org/np/RAeCWS2CLaAXOIo0ucB2W3WxU4a3kAYgRYFRFLwaYGifU/declaration, https://w3id.org/np/RAnAXjk8bqCRNVOMFnaDBnJ9Y18jXlLx5gd7UxvZ35MR0/declaration]
+  - id: pid_orcid
+    label: ORCID iDs
     class: [FER]
-    where: "schema:sameAs on people (45 of 81)"
-    removed_by: [no_pids]
-    code: "pages.py:822-834, data_details.html:314-343, biostudies.py:262"
-    fip: []
-  - key: pid_ror
-    name: ROR IDs
+    where: schema:sameAs on people (45 of 81)
+    code: [linkeddata/pages.py:822-834, templates/data/data_details.html:314-343, linkeddata/parsers/biostudies.py:262]
+    implements:
+      - question: fip:FIP-Question-R1.2-MD
+        resource: http://purl.org/np/RAfpqImxNsTJLDAV3ZvcQBOddyZf-Yhl2WHXFpGHOLe-Y#Schema.org_Dataset
+    declarations: [https://w3id.org/np/RAq9OMBDB-sxi7sV6won-bX2tm_ZTRKuqgRzXxKS8ha_o/declaration]
+  - id: pid_ror
+    label: ROR IDs
     class: [FER]
-    where: "schema:sameAs on organisations (24 of 74)"
-    removed_by: [no_pids]
-    code: "pages.py:142-189"
-    fip:
-      - question: I2-MD
-        label: "Research Organization Registry ID Schema | ROR ID"
-        fer: https://doi.org/10.25504/FAIRsharing.f73143
-        status: [current]
-        declarations: [https://w3id.org/np/RAgqlifI12sfj1CiyzHurA_bgYIRYUGhaukKbS8jaEzgI]
-  - key: pid_rrid
-    name: RRID / Cellosaurus
+    where: schema:sameAs on organisations (24 of 74)
+    code: [linkeddata/pages.py:142-189]
+    implements:
+      - question: fip:FIP-Question-I2-MD
+        resource: https://doi.org/10.25504/FAIRsharing.f73143
+    declarations: [https://w3id.org/np/RAgqlifI12sfj1CiyzHurA_bgYIRYUGhaukKbS8jaEzgI/declaration]
+  - id: pid_rrid
+    label: RRID / Cellosaurus
     class: [FER]
     where: "PropertyValue parts #identifier-n of datasets (propertyID \"RRID\", value CVCL_…, url Cellosaurus or SciCrunch)"
-    removed_by: [no_pids]
-    fip: []
-  - key: pid_chem
-    name: "Chemical IDs (PubChem, Wikidata, InChIKey, CAS, ChEBI) and the compound helper routes"
+    implements: []
+    declarations: []
+  - id: pid_chem
+    label: "Chemical IDs (PubChem, Wikidata, InChIKey, CAS, ChEBI) and the compound helper routes"
     class: [FER]
     where: "PubChem on data identifiers and models; on compound records Wikidata sameAs, inChIKey and CAS; ChEBI in models; /compound/<cwid>; /get_compound_properties|identifiers|toxicology|expdata/<cwid> (JSON)"
-    removed_by: [no_pids]
-    code: "app.py:688-920"
-    fip: []
-  - key: pid_aopwiki
-    name: AOP-Wiki IRIs
+    code: [app.py:688-920]
+    implements: []
+    declarations: []
+  - id: pid_aopwiki
+    label: AOP-Wiki IRIs
     class: [FER]
-    where: "schema:about https://aopwiki.org/aops|events/N on datasets; additionalProperty url; method keywords https://identifiers.org/aop.events/N"
-    removed_by: [no_vocab_iris]
-    code: "questions.yaml:41-45, biostudies.py:242-243"
-    fip: []
-  - key: pid_grant
-    name: Grant identifiers
+    where: schema:about https://aopwiki.org/aops|events/N on datasets; additionalProperty url; method keywords https://identifiers.org/aop.events/N
+    code: [linkeddata/parsers/biostudies.py:242-243]
+    questions: [o06-datasets-about-aop]
+    implements: []
+    declarations: []
+  - id: pid_grant
+    label: Grant identifiers
     class: [FER]
     where: "Grant records: schema:identifier literal (\"731075\", \"NWA 1292.19.272\") and schema:url to cordis.europa.eu or nwo.nl"
-    removed_by: [no_pids]
-    code: "pages.py:835-842, data_details.html:362-380"
-    fip: []
-  - key: pid_registry_links
-    name: "Tool registry links (bio.tools, FAIRsharing, RSD)"
+    code: [linkeddata/pages.py:835-842, templates/data/data_details.html:362-380]
+    implements: []
+    declarations: []
+  - id: pid_registry_links
+    label: "Tool registry links (bio.tools, FAIRsharing, RSD)"
     class: [FER]
-    where: "tools schema:sameAs (17); isBasedOn GitHub (49)"
-    removed_by: [no_pids]
-    fip: []
-  - key: vocab_terms
-    name: "Ontology terms (UBERON, CL, CLO, NCBITaxon, OBI, NCIT, EFO, ExO, GO, BAO, eNanoMapper, MeSH)"
+    where: tools schema:sameAs (17); isBasedOn GitHub (49)
+    implements: []
+    declarations: []
+  - id: vocab_terms
+    label: "Ontology terms (UBERON, CL, CLO, NCBITaxon, OBI, NCIT, EFO, ExO, GO, BAO, eNanoMapper, MeSH)"
     class: [FER]
     where: datasets about; additionalProperty valueReference; measurementTechnique; keywords; methods additionalType; /api/dump/terms; /api/search?vocabulary=; vocabularies kind; VoID uriSpace; /api/registries
-    removed_by: [no_vocab_iris]
-    code: "biostudies.py:240-241"
-    fip:
-      - question: I1-D
-        label: "OWL | Web Ontology Language"
-        fer: http://purl.org/np/RAIpnldLlIedp5J7Jcy8pt_X9_YpOez4rO-fHxZl0T96Y#OWL
-        status: [current]
-        declarations: [https://w3id.org/np/RAYtPYEnQKLo4SMzmWhNyKQhDHN80dL5v7mtRAfbCn7s0]
-      - question: I2-MD
-        label: eNanoMapper ontology
-        fer: http://purl.org/np/RAGVk8evrODJcvukhw3d74EG_DeKU90r9uyfUlHNAwlOI#eNM
-        status: [current]
-        declarations: [https://w3id.org/np/RAhNyS1NrKHmvWfg8bcIg9O1LiYOl2XfA2IFq1Tu8a-_A]
-      - question: I2-MD
-        label: UBER Anatomy ONtology
-        fer: http://purl.org/np/RAT8JraaK8NUg89sUA5I8lJd-FyRfDvaDadRRJm_oC_nU#UBERON
-        status: [current]
-        declarations: [https://w3id.org/np/RAtJlpLxi3DGFONAE74rupf77t-L0CDlnMOFow1jBXHPw]
-      - question: I2-MD
-        label: Cellosaurus
-        fer: http://purl.org/np/RATt4Su6Nt6dP4JShHtWnxp2s8-lIB-C3qVmoJih2A5nQ#CVCL
-        status: [current]
-        declarations: [https://w3id.org/np/RAFaCOu7G_uiiZ8ajRh_ltVFIWGcyfPR-gTSvN_AWGbYk]
-      - question: I2-MD
-        label: "MeSH|Medical Subject Headings"
-        fer: http://purl.org/np/RAt0hUGI9DUyQvTyIorbdbHDHKItMHif6GjSoIYUYvNxM#MeSH
-        status: [current]
-        declarations: [https://w3id.org/np/RATMNn9LtIGw078LyHkOnlw4BSMXCa3DjaHzH5SnPP7iM]
-      - question: I2-MD
-        label: "Gene Ontology | GO"
-        fer: https://doi.org/10.25504/FAIRsharing.6xq0ee
-        status: [current]
-        declarations: [https://w3id.org/np/RAcbUiWvxWL1nXLl3qr_Sj3XFfLyo-YPm13vUWwBduzMY]
-      - question: I2-MD
-        label: "NCBI Taxonomy | National Center for Biotechnology Information Taxonomy"
-        fer: https://w3id.org/np/RAPNgQSBTCvTZFkscxMdUvcCqTWMQN-icClHjdRNOQMPw#NCBI-Taxonomy
-        status: [current]
-        declarations: [https://w3id.org/np/RAeMkvTX-EDVnNqR7eelxu-_Fd2CU8e3MUKsEyCG046Ps]
-      - question: I2-MD
-        label: "ExO | Exposure Ontology"
-        fer: https://w3id.org/np/RAZ816KUJg3Tjnr9iOWj6HLCKdw8s6bvYBfoCgxXj44sw#ExO
-        status: [current]
-        declarations: [https://w3id.org/np/RAs9KVGTTuOeM0KLhNlxNeXBo4v35XkbUilLIV0d3Jlcg]
-      - question: I2-MD
-        label: Cell Ontology
-        fer: https://w3id.org/np/RAaMfrg-BGQ2si2lAA0giN_F-FQCTyojzfdu2vA7nVMvE#CL
-        status: [current]
-        declarations: [https://w3id.org/np/RAV3NgpE8eduAPKYKg0ayg1EgEeyORIyxO1Zp_jS-i0R4]
-      - question: I2-MD
-        label: Ontology for Biomedical Investigations
-        fer: https://w3id.org/np/RAgDlYRUxJqhutKuJoJ1SkYKQm5eW1pc3HllrVzGErFug#OBI
-        status: [current]
-        declarations: [https://w3id.org/np/RAb22ZRX1YTXbhKrfSkil_uZ9xXitcMQrITf8rLLKPg_g]
-      - question: I2-MD
-        label: "ChEBI | Chemical Entities of Biological Interest"
-        fer: https://w3id.org/np/RAiHZjVo32RyXg_i777br8u1oT-TW6ul20Xv5HAWszcis#ChEBI
-        status: [current]
-        declarations: [https://w3id.org/np/RAyYDpFrt6hoqhUXCI5ZztDiBKtRyoSR35I8ZAQ8tTZfk]
-      - question: I2-MD
-        label: Cell Line Ontology
-        fer: https://w3id.org/np/RAp6se1m1-5iHNusulzov4Tglz1GP9ObzXMkE2c2uGrNM/CLO
-        status: [current]
-        declarations: [https://w3id.org/np/RA1fBx9NDOkxn7vM5bwNvO0fs5JvrsaCeyg8Llr6OkRO8]
-      - question: I2-Metadata-Editor
-        label: GitHub Source Control
-        fer: https://w3id.org/np/RAuJI417sR3f1u6sMeRXEe3f9Dt4C0rrYR2Obc5mZ14hY/GitHub
-        status: [current]
-        declarations: [https://w3id.org/np/RAis7BhLseD3xBd0ebbbiTQYKGxbD0Be3X2B27KZMLpOE]
-  - key: vocab_glossary
-    name: VHP glossary terms (process-flow steps and keywords)
+    code: [linkeddata/parsers/biostudies.py:240-241]
+    implements:
+      - question: fip:FIP-Question-I1-D
+        resource: http://purl.org/np/RAIpnldLlIedp5J7Jcy8pt_X9_YpOez4rO-fHxZl0T96Y#OWL
+      - question: fip:FIP-Question-I2-MD
+        resource: http://purl.org/np/RAGVk8evrODJcvukhw3d74EG_DeKU90r9uyfUlHNAwlOI#eNM
+      - question: fip:FIP-Question-I2-MD
+        resource: http://purl.org/np/RAT8JraaK8NUg89sUA5I8lJd-FyRfDvaDadRRJm_oC_nU#UBERON
+      - question: fip:FIP-Question-I2-MD
+        resource: http://purl.org/np/RATt4Su6Nt6dP4JShHtWnxp2s8-lIB-C3qVmoJih2A5nQ#CVCL
+      - question: fip:FIP-Question-I2-MD
+        resource: http://purl.org/np/RAt0hUGI9DUyQvTyIorbdbHDHKItMHif6GjSoIYUYvNxM#MeSH
+      - question: fip:FIP-Question-I2-MD
+        resource: https://doi.org/10.25504/FAIRsharing.6xq0ee
+      - question: fip:FIP-Question-I2-MD
+        resource: https://w3id.org/np/RAPNgQSBTCvTZFkscxMdUvcCqTWMQN-icClHjdRNOQMPw#NCBI-Taxonomy
+      - question: fip:FIP-Question-I2-MD
+        resource: https://w3id.org/np/RAZ816KUJg3Tjnr9iOWj6HLCKdw8s6bvYBfoCgxXj44sw#ExO
+      - question: fip:FIP-Question-I2-MD
+        resource: https://w3id.org/np/RAaMfrg-BGQ2si2lAA0giN_F-FQCTyojzfdu2vA7nVMvE#CL
+      - question: fip:FIP-Question-I2-MD
+        resource: https://w3id.org/np/RAgDlYRUxJqhutKuJoJ1SkYKQm5eW1pc3HllrVzGErFug#OBI
+      - question: fip:FIP-Question-I2-MD
+        resource: https://w3id.org/np/RAiHZjVo32RyXg_i777br8u1oT-TW6ul20Xv5HAWszcis#ChEBI
+      - question: fip:FIP-Question-I2-MD
+        resource: https://w3id.org/np/RAp6se1m1-5iHNusulzov4Tglz1GP9ObzXMkE2c2uGrNM/CLO
+      - question: fip:FIP-S-Question-I2-Metadata-Editor
+        resource: https://w3id.org/np/RAuJI417sR3f1u6sMeRXEe3f9Dt4C0rrYR2Obc5mZ14hY/GitHub
+      - question: fip:FIP-Question-I2-MD
+        resource: https://w3id.org/np/RAo7TljCga3GzGP-f9t309hIiUaFh2mHpXWQW_kPbOlFs/SPDX-Licenses
+    declarations: [https://w3id.org/np/RAYtPYEnQKLo4SMzmWhNyKQhDHN80dL5v7mtRAfbCn7s0/declaration, https://w3id.org/np/RA1fBx9NDOkxn7vM5bwNvO0fs5JvrsaCeyg8Llr6OkRO8/declaration, https://w3id.org/np/RA5Ab60x4zhfc7EHeOZ0yqGldZRJbGQwM51Dd1uekhLhs/declaration, https://w3id.org/np/RAFaCOu7G_uiiZ8ajRh_ltVFIWGcyfPR-gTSvN_AWGbYk/declaration, https://w3id.org/np/RATMNn9LtIGw078LyHkOnlw4BSMXCa3DjaHzH5SnPP7iM/declaration, https://w3id.org/np/RAV3NgpE8eduAPKYKg0ayg1EgEeyORIyxO1Zp_jS-i0R4/declaration, https://w3id.org/np/RAb22ZRX1YTXbhKrfSkil_uZ9xXitcMQrITf8rLLKPg_g/declaration, https://w3id.org/np/RAcbUiWvxWL1nXLl3qr_Sj3XFfLyo-YPm13vUWwBduzMY/declaration, https://w3id.org/np/RAeMkvTX-EDVnNqR7eelxu-_Fd2CU8e3MUKsEyCG046Ps/declaration, https://w3id.org/np/RAhNyS1NrKHmvWfg8bcIg9O1LiYOl2XfA2IFq1Tu8a-_A/declaration, https://w3id.org/np/RAs9KVGTTuOeM0KLhNlxNeXBo4v35XkbUilLIV0d3Jlcg/declaration, https://w3id.org/np/RAtJlpLxi3DGFONAE74rupf77t-L0CDlnMOFow1jBXHPw/declaration, https://w3id.org/np/RAyYDpFrt6hoqhUXCI5ZztDiBKtRyoSR35I8ZAQ8tTZfk/declaration, https://w3id.org/np/RAis7BhLseD3xBd0ebbbiTQYKGxbD0Be3X2B27KZMLpOE/declaration]
+  - id: vocab_glossary
+    label: VHP glossary terms (process-flow steps and keywords)
     class: [FER]
     where: "https://vhp4safety.github.io/glossary#VHP…: keywords of tools, methods, data and models; case-study additionalType (process-flow steps); compound sameAs; data url; /vocabularies/vhp4safety-glossary"
-    removed_by: [no_vocab_iris]
-    fip: []
-  - key: licence
-    name: Licences
+    implements: []
+    declarations: []
+  - id: licence
+    label: Licences
     class: [FER]
     where: "Record schema:license (SPDX, CC URLs); BioStudies 'License' PropertyValues; the platform's CC0 in the HTML footer, the Markdown footer, llms.txt, VoID, Link rel=license and the RO-Crate"
-    removed_by: [no_licence]
-    code: "app.py:1090-1099, base.html:362-363, pages.py:188, crates.py:116-122, linkeddata/void.py:23-39"
-    fip:
-      - question: I2-MD
-        label: SPDX License List
-        fer: https://w3id.org/np/RAo7TljCga3GzGP-f9t309hIiUaFh2mHpXWQW_kPbOlFs/SPDX-Licenses
-        status: [current]
-        declarations: [https://w3id.org/np/RA5Ab60x4zhfc7EHeOZ0yqGldZRJbGQwM51Dd1uekhLhs]
-        also_in: [vocab_terms]
-      - question: R1.1-D
-        label: "CC BY SA 4.0 | Attribution-ShareAlike 4.0 International"
-        fer: http://purl.org/np/RAEEcqbP_ghoZdqL-qsrjYp3YREEZMKuXb4t7xSGnIov8#CC-BY-SA-4.0
-        status: [current]
-        declarations: [https://w3id.org/np/RA14LnhOB4iB9WLKPiDQoHoobMAuXy53zBOdZCwu5dULw]
-      - question: R1.1-D
-        label: "CC BY 4.0 | Attribution 4.0 International"
-        fer: http://purl.org/np/RAQ__sGdY_Qc7l1O_zmn4nr-pMBOxKU04Ur9s998rS6Fc#CC-BY-4.0
-        status: [current]
-        declarations: [https://w3id.org/np/RAFaOvQtl_-Fc5DVILjrIyYRqOP1o1HOmLNAQ1w9R9xlQ]
-      - question: R1.1-D
-        label: "CC0 1.0 | CC0 1.0 Universal Public Domain Dedication"
-        fer: http://purl.org/np/RAq55jS4TCF-u0HLARDjWevzMv8k-NY7737bSJVzRAY2w#CC0-1.0
-        status: [current]
-        declarations: [https://w3id.org/np/RAJsSOWHHWC2hpGSLrSBbe0g7_rKIWZfZnvWr_6t39CNM]
-      - question: R1.1-D
-        label: "CC BY-NC-ND 4.0 | Attribution-NonCommercial-NoDerivatives 4.0 International"
-        fer: http://purl.org/np/RAsHps5X17EiVP-ByVsvIqn3rKwP64PFqiH1IWY4Pe5i4#CC-BY-NC-ND-4.0
-        status: [current]
-        declarations: [https://w3id.org/np/RAf5I1v2twDfw0W2TxDVh6xGrsacMGlqsm7RHdXzdVcAQ]
-      - question: R1.1-MD
-        label: "CC0 1.0 | CC0 1.0 Universal Public Domain Dedication"
-        fer: http://purl.org/np/RAq55jS4TCF-u0HLARDjWevzMv8k-NY7737bSJVzRAY2w#CC0-1.0
-        status: [current]
-        declarations: [https://w3id.org/np/RAqRwCxqWBX4UE5lTWkgPSZ5nETUtCmLHi5dUgxTFyt3w]
-        also_in: [llms, link_header, well_known]
-  - key: provenance
-    name: "Provenance (isBasedOn, dates, versions, checksums)"
+    code: [app.py:1090-1099, templates/base.html:362-363, linkeddata/pages.py:188, linkeddata/crates.py:116-122, linkeddata/void.py:23-39]
+    implements:
+      - question: fip:FIP-Question-I2-MD
+        resource: https://w3id.org/np/RAo7TljCga3GzGP-f9t309hIiUaFh2mHpXWQW_kPbOlFs/SPDX-Licenses
+      - question: fip:FIP-Question-R1.1-D
+        resource: http://purl.org/np/RAEEcqbP_ghoZdqL-qsrjYp3YREEZMKuXb4t7xSGnIov8#CC-BY-SA-4.0
+      - question: fip:FIP-Question-R1.1-D
+        resource: http://purl.org/np/RAQ__sGdY_Qc7l1O_zmn4nr-pMBOxKU04Ur9s998rS6Fc#CC-BY-4.0
+      - question: fip:FIP-Question-R1.1-D
+        resource: http://purl.org/np/RAq55jS4TCF-u0HLARDjWevzMv8k-NY7737bSJVzRAY2w#CC0-1.0
+      - question: fip:FIP-Question-R1.1-D
+        resource: http://purl.org/np/RAsHps5X17EiVP-ByVsvIqn3rKwP64PFqiH1IWY4Pe5i4#CC-BY-NC-ND-4.0
+      - question: fip:FIP-Question-R1.1-MD
+        resource: http://purl.org/np/RAq55jS4TCF-u0HLARDjWevzMv8k-NY7737bSJVzRAY2w#CC0-1.0
+    declarations: [https://w3id.org/np/RA5Ab60x4zhfc7EHeOZ0yqGldZRJbGQwM51Dd1uekhLhs/declaration, https://w3id.org/np/RA14LnhOB4iB9WLKPiDQoHoobMAuXy53zBOdZCwu5dULw/declaration, https://w3id.org/np/RAFaOvQtl_-Fc5DVILjrIyYRqOP1o1HOmLNAQ1w9R9xlQ/declaration, https://w3id.org/np/RAJsSOWHHWC2hpGSLrSBbe0g7_rKIWZfZnvWr_6t39CNM/declaration, https://w3id.org/np/RAf5I1v2twDfw0W2TxDVh6xGrsacMGlqsm7RHdXzdVcAQ/declaration, https://w3id.org/np/RAqRwCxqWBX4UE5lTWkgPSZ5nETUtCmLHi5dUgxTFyt3w/declaration]
+  - id: provenance
+    label: "Provenance (isBasedOn, dates, versions, checksums)"
     class: [FER]
     where: "isBasedOn (BioStudies 13, Zenodo 17, GitHub 49), datePublished (108), dateModified (17, training only), version (21), spdx:checksum on distributions, sitemap lastmod"
-    removed_by: [no_provenance]
-    code: "app.py:219-231"
-    fip:
-      - question: R1.2-MD
-        label: Schema.org Dataset
-        fer: http://purl.org/np/RAfpqImxNsTJLDAV3ZvcQBOddyZf-Yhl2WHXFpGHOLe-Y#Schema.org_Dataset
-        status: [to be replaced]
-        declarations: [https://w3id.org/np/RAq9OMBDB-sxi7sV6won-bX2tm_ZTRKuqgRzXxKS8ha_o]
-        also_in: [pid_orcid, jsonld_embed]
-  - key: conforms_to
-    name: "dct:conformsTo profiles"
+    code: [app.py:219-231]
+    implements:
+      - question: fip:FIP-Question-R1.2-MD
+        resource: http://purl.org/np/RAfpqImxNsTJLDAV3ZvcQBOddyZf-Yhl2WHXFpGHOLe-Y#Schema.org_Dataset
+    declarations: [https://w3id.org/np/RAq9OMBDB-sxi7sV6won-bX2tm_ZTRKuqgRzXxKS8ha_o/declaration]
+  - id: conforms_to
+    label: dct:conformsTo profiles
     class: [FER]
     where: "Bioschemas profiles and platform profiles; in the embed, .jsonld/.ttl/.nt, /api/*, the dump and the RO-Crate"
-    removed_by: [no_conforms_to]
-    code: "documents.py:97-103"
-    fip:
-      - question: F2
-        label: Bioschemas Deploys
-        fer: https://fairsharing.org/fairsharing_records/3517
-        status: [to be replaced]
-        declarations: [https://w3id.org/np/RA085QMEhV8UidzaVBeURQHWd-gOXN_HlYYYZ-YnsZbWk]
-  - key: source_links
-    name: Links to BioStudies and Zenodo (source records and files)
+    code: [linkeddata/documents.py:97-103]
+    implements:
+      - question: fip:FIP-Question-F2
+        resource: https://fairsharing.org/fairsharing_records/3517
+    declarations: [https://w3id.org/np/RA085QMEhV8UidzaVBeURQHWd-gOXN_HlYYYZ-YnsZbWk/declaration]
+  - id: source_links
+    label: Links to BioStudies and Zenodo (source records and files)
     class: [FER]
     where: "isBasedOn BioStudies (13 data) and Zenodo (12 data, 5 models); contentUrl on Zenodo files (29) and ftp.ebi.ac.uk (2); models artifactLocation (15)"
-    removed_by: [no_provenance]
-    code: "linkeddata/parsers/zenodo.py:31-35, biostudies.py:12"
-    fip:
-      - question: A1.1-D
-        label: "FTP | File Transfer Protocol"
-        fer: http://purl.org/np/RARv4EFw3iwjRn01xnpto4yzc15buTVcm2_q-8a3jLoZw#FTP
-        status: [current]
-        declarations: [https://w3id.org/np/RA60iJK0nOyGQVTg-osGEqohJNTpA5C2W1dyw8_upnjKc]
-      - question: F1-D
-        label: BioStudies
-        fer: https://doi.org/10.25504/FAIRsharing.mtjvme
-        status: [current]
-        declarations: [https://w3id.org/np/RAJ6k3IdS5qRhHxlRo44ThU1qXR2Bg2nyhMF2FEo7Dswg]
-      - question: F1-MD
-        label: BioStudies
-        fer: https://doi.org/10.25504/FAIRsharing.mtjvme
-        status: [current]
-        declarations: [https://w3id.org/np/RAtWQyW-5qU4rV7LpE5yxVpKag5TNFbEjlaPEVtKnbmmc]
-      - question: F4-D
-        label: Zenodo
-        fer: http://purl.org/np/RAQKRYjUrndhJAbsgnuhr1Z3DecqtWVl1qUTC2cPpyLDY#Zenodo
-        status: [current]
-        declarations: [https://w3id.org/np/RARbZsB6BlThyTFHQ08qaTvJzD5oqXMHlO4Qg8XtdCaAE]
-      - question: F4-D
-        label: BioStudies
-        fer: https://doi.org/10.25504/FAIRsharing.mtjvme
-        status: [current]
-        declarations: [https://w3id.org/np/RAXK9OBY2dkkgJwyevFSaKvZ4czsrR-EKjkWtn_EtP92M]
-      - question: F4-MD
-        label: Zenodo
-        fer: http://purl.org/np/RAQKRYjUrndhJAbsgnuhr1Z3DecqtWVl1qUTC2cPpyLDY#Zenodo
-        status: [current]
-        declarations: [https://w3id.org/np/RAaa191Pb0amRu5oZ0N-7thxELhlNucU79viJQpnOuQ7c]
-      - question: F4-MD
-        label: BioStudies
-        fer: https://doi.org/10.25504/FAIRsharing.mtjvme
-        status: [current]
-        declarations: [https://w3id.org/np/RAIGHjiofh69Szde7LnEFN0qz95G0orPbABQ97Tirxz1Y]
-      - question: I1-D
-        label: CSV File Format
-        fer: http://purl.org/np/RAcNC9zQOEc9RPXD07R91aMNSlYmJR9G4kRT_Pm4FpzkE#CSV
-        status: [current]
-        declarations: [https://w3id.org/np/RA2ml5e7RINEQ0saftcXBeX0hW_wJ5SjStVoZv-peyEQs]
-      - question: I1-D
-        label: R File Format
-        fer: http://purl.org/np/RAyw_pe27xoto8fkWHU7X_LjUY8-zJ39weh-7krx8t7FA#R-File-Format
-        status: [current]
-        declarations: [https://w3id.org/np/RAJAOoVN8rly4vyvD_S5SuDaVmuT51GyBVGWwAwvre2a4]
-      - question: I1-D
-        label: "RO-Crate | Research Object Crate"
-        fer: https://w3id.org/np/RAQy_EWHjCh-ARWWzc44pR1JeFiIxFQyNYNt-_IyflkQM#RO-Crate
-        status: [current]
-        declarations: [https://w3id.org/np/RAwGaI0zimgcfkE0RhZrTLmFbi_1u-Nd_nFYUAoDZVefk]
-      - question: I3-D
-        label: "RO-Crate | Research Object Crate"
-        fer: https://w3id.org/np/RAQy_EWHjCh-ARWWzc44pR1JeFiIxFQyNYNt-_IyflkQM#RO-Crate
-        status: [current]
-        declarations: [https://w3id.org/np/RATLk9e3vwBVUxYQlG8G0pHAu0xdfbAf0Ui5gGHIG3nd4]
-      - question: F2-Metadata-Editor
-        label: GitHub Source Control
-        fer: https://w3id.org/np/RAuJI417sR3f1u6sMeRXEe3f9Dt4C0rrYR2Obc5mZ14hY/GitHub
-        status: [current]
-        declarations: [https://w3id.org/np/RA7xN--pKxkq-7PN5hk4PcYyM65EWnycy131o5RKiwNNs]
-  - key: mcp_actions
-    name: MCP servers of tools (record field)
+    code: [linkeddata/parsers/zenodo.py:31-35, linkeddata/parsers/biostudies.py:12]
+    implements:
+      - question: fip:FIP-Question-A1.1-D
+        resource: http://purl.org/np/RARv4EFw3iwjRn01xnpto4yzc15buTVcm2_q-8a3jLoZw#FTP
+      - question: fip:FIP-Question-F1-D
+        resource: https://doi.org/10.25504/FAIRsharing.mtjvme
+      - question: fip:FIP-Question-F1-MD
+        resource: https://doi.org/10.25504/FAIRsharing.mtjvme
+      - question: fip:FIP-Question-F4-D
+        resource: http://purl.org/np/RAQKRYjUrndhJAbsgnuhr1Z3DecqtWVl1qUTC2cPpyLDY#Zenodo
+      - question: fip:FIP-Question-F4-D
+        resource: https://doi.org/10.25504/FAIRsharing.mtjvme
+      - question: fip:FIP-Question-F4-MD
+        resource: http://purl.org/np/RAQKRYjUrndhJAbsgnuhr1Z3DecqtWVl1qUTC2cPpyLDY#Zenodo
+      - question: fip:FIP-Question-F4-MD
+        resource: https://doi.org/10.25504/FAIRsharing.mtjvme
+      - question: fip:FIP-Question-I1-D
+        resource: http://purl.org/np/RAcNC9zQOEc9RPXD07R91aMNSlYmJR9G4kRT_Pm4FpzkE#CSV
+      - question: fip:FIP-Question-I1-D
+        resource: http://purl.org/np/RAyw_pe27xoto8fkWHU7X_LjUY8-zJ39weh-7krx8t7FA#R-File-Format
+      - question: fip:FIP-Question-I1-D
+        resource: https://w3id.org/np/RAQy_EWHjCh-ARWWzc44pR1JeFiIxFQyNYNt-_IyflkQM#RO-Crate
+      - question: fip:FIP-Question-I3-D
+        resource: https://w3id.org/np/RAQy_EWHjCh-ARWWzc44pR1JeFiIxFQyNYNt-_IyflkQM#RO-Crate
+      - question: fip:FIP-S-Question-F2-Metadata-Editor
+        resource: https://w3id.org/np/RAuJI417sR3f1u6sMeRXEe3f9Dt4C0rrYR2Obc5mZ14hY/GitHub
+    declarations: [https://w3id.org/np/RA60iJK0nOyGQVTg-osGEqohJNTpA5C2W1dyw8_upnjKc/declaration, https://w3id.org/np/RAJ6k3IdS5qRhHxlRo44ThU1qXR2Bg2nyhMF2FEo7Dswg/declaration, https://w3id.org/np/RAtWQyW-5qU4rV7LpE5yxVpKag5TNFbEjlaPEVtKnbmmc/declaration, https://w3id.org/np/RARbZsB6BlThyTFHQ08qaTvJzD5oqXMHlO4Qg8XtdCaAE/declaration, https://w3id.org/np/RAXK9OBY2dkkgJwyevFSaKvZ4czsrR-EKjkWtn_EtP92M/declaration, https://w3id.org/np/RAIGHjiofh69Szde7LnEFN0qz95G0orPbABQ97Tirxz1Y/declaration, https://w3id.org/np/RAaa191Pb0amRu5oZ0N-7thxELhlNucU79viJQpnOuQ7c/declaration, https://w3id.org/np/RA2ml5e7RINEQ0saftcXBeX0hW_wJ5SjStVoZv-peyEQs/declaration, https://w3id.org/np/RAJAOoVN8rly4vyvD_S5SuDaVmuT51GyBVGWwAwvre2a4/declaration, https://w3id.org/np/RAwGaI0zimgcfkE0RhZrTLmFbi_1u-Nd_nFYUAoDZVefk/declaration, https://w3id.org/np/RATLk9e3vwBVUxYQlG8G0pHAu0xdfbAf0Ui5gGHIG3nd4/declaration, https://w3id.org/np/RA7xN--pKxkq-7PN5hk4PcYyM65EWnycy131o5RKiwNNs/declaration]
+  - id: mcp_actions
+    label: MCP servers of tools (record field)
     class: [AER]
-    ai_convention: MCP (Model Context Protocol) server endpoints named in records
-    where: "Tool schema:potentialAction ConsumeAction 'MCP server' with a target URL and additionalType https://modelcontextprotocol.io/"
-    removed_by: []
-    code: "linkeddata/launch/tools.py:12, Tool.ttl:16-30"
-    fip: []
+    convention: MCP (Model Context Protocol) server endpoints named in records
+    where: Tool schema:potentialAction ConsumeAction 'MCP server' with a target URL and additionalType https://modelcontextprotocol.io/
+    code: [linkeddata/launch/tools.py:12, linkeddata/model/v1/profiles/Tool/0.1-DRAFT/Tool.ttl:16-30]
+    implements: []
+    declarations: []
 
 conditions:
   full: []
@@ -536,7 +862,7 @@ conditions:
   no_api: [api]
   webfetch: []
 
-proposed_conditions:
+proposed:
   no_pids: [pid_doi, pid_orcid, pid_ror, pid_rrid, pid_chem, pid_grant, pid_registry_links]
   no_vocab_iris: [vocab_terms, vocab_glossary, pid_aopwiki]
   no_licence: [licence]
@@ -544,204 +870,105 @@ proposed_conditions:
   no_conforms_to: [conforms_to, profiles]
   no_rocrate: [rocrate]
 
-not_ablatable:
-  - question: A1.1-D
-    label: "HTTPS | Hypertext Transfer Protocol Secure"
-    fer: http://purl.org/np/RAF1ANn-BCFop0OBMOC7S8NtG0y_xYhRX4tAu37XZVCo0#HTTPS
-    declarations: [https://w3id.org/np/RAFfOcbhv4ef8R2LURgxeqc4W3JdvPAGrCQnYBPFNHONA]
+kept:
+  - question: fip:FIP-Question-A1.1-D
+    resource: http://purl.org/np/RAF1ANn-BCFop0OBMOC7S8NtG0y_xYhRX4tAu37XZVCo0#HTTPS
     why: none (transport of every route)
-    status: [current]
-  - question: A1.1-D
-    label: SPARQL (open) endpoint
-    fer: http://purl.org/np/RAGAqZMETa6UkCriDtorwoxKXvusy3FaGs5y4udMOpvhg#SPARQL_endpoint
-    declarations: [https://w3id.org/np/RASW8gV6vWzqSwma98Yc_yw1owhLUHB6VRZ0HLVzE5Unc]
+  - question: fip:FIP-Question-A1.1-D
+    resource: http://purl.org/np/RAGAqZMETa6UkCriDtorwoxKXvusy3FaGs5y4udMOpvhg#SPARQL_endpoint
     why: outside the platform
-    status: [current]
-  - question: A1.1-MD
-    label: "HTTPS | Hypertext Transfer Protocol Secure"
-    fer: http://purl.org/np/RAF1ANn-BCFop0OBMOC7S8NtG0y_xYhRX4tAu37XZVCo0#HTTPS
-    declarations: [https://w3id.org/np/RAM_CgesinSycVqvuOhMb7HdMlDzedNg2HNy3OWMd7ZH4]
+  - question: fip:FIP-Question-A1.1-MD
+    resource: http://purl.org/np/RAF1ANn-BCFop0OBMOC7S8NtG0y_xYhRX4tAu37XZVCo0#HTTPS
     why: none (transport of every route)
-    status: [current]
-  - question: A1.1-MD
-    label: "OAI-PMH Schema | Open Archives Initiative Protocol for Metadata Harvesting Schema"
-    fer: http://purl.org/np/RAnwFn9lcKK8S2tccnwPZJw-0_hF5N03BL-8BuchPHtvQ#OAI-PMH
-    declarations: [https://w3id.org/np/RASbQXJgHyuVC6HUpTIs0V_sCZa0Hd6ymRs8ZaVkzyrOE]
+  - question: fip:FIP-Question-A1.1-MD
+    resource: http://purl.org/np/RAnwFn9lcKK8S2tccnwPZJw-0_hF5N03BL-8BuchPHtvQ#OAI-PMH
     why: outside the platform
-    status: [current]
-  - question: A1.2-D
-    label: Open Data
-    fer: http://purl.org/np/RA63-_ZV5MsUMBGvOTpqpqg3rxn7dSkHD8HOq4f2cdyvc#OPENDATA
-    declarations: [https://w3id.org/np/RAL08ORGwe0jfGZUDXXw6cK83X9Sd0g8PTJxd0NU7lQLE]
+  - question: fip:FIP-Question-A1.2-D
+    resource: http://purl.org/np/RA63-_ZV5MsUMBGvOTpqpqg3rxn7dSkHD8HOq4f2cdyvc#OPENDATA
     why: none (access condition of every route)
-    status: [current]
-  - question: A1.2-D
-    label: Github Login
-    fer: https://w3id.org/np/RAev60yLKJrodAbXI5cKPXMQ4GruzuEVe9bkFPu4OUQR0/GithubLogin
-    declarations: [https://w3id.org/np/RArBoxA0weiXx87kW3SLU34xhFY-NMnqNpi-bfCL3-DvE]
+  - question: fip:FIP-Question-A1.2-D
+    resource: https://w3id.org/np/RAev60yLKJrodAbXI5cKPXMQ4GruzuEVe9bkFPu4OUQR0/GithubLogin
     why: outside the platform
-    status: [current]
-  - question: A1.2-D
-    label: "ORCID-AAI | Open Researcher and Contributor ID AAI service"
-    fer: https://w3id.org/np/RAncf2hj1w4rywAclhA_R0vx54K-OJNGdUjyeycfWF6i0#ORCID-AAI
-    declarations: [https://w3id.org/np/RAv42DA-bGRbzjJZrFQqUnbR8CLLTLsEjOOJCBCj-6kT4]
-    why: "outside the platform (the platform's ORCID sign-in is write access only)"
-    status: [current]
-  - question: A1.2-MD
-    label: Open Data
-    fer: http://purl.org/np/RA63-_ZV5MsUMBGvOTpqpqg3rxn7dSkHD8HOq4f2cdyvc#OPENDATA
-    declarations: [https://w3id.org/np/RAzKktKJmU-ZkY_HTChtGnuN-DxZ_Q5hjuM47dseYM_Uk]
+  - question: fip:FIP-Question-A1.2-D
+    resource: https://w3id.org/np/RAncf2hj1w4rywAclhA_R0vx54K-OJNGdUjyeycfWF6i0#ORCID-AAI
+    why: outside the platform (the platform's ORCID sign-in is write access only)
+  - question: fip:FIP-Question-A1.2-MD
+    resource: http://purl.org/np/RA63-_ZV5MsUMBGvOTpqpqg3rxn7dSkHD8HOq4f2cdyvc#OPENDATA
     why: none (access condition of every route)
-    status: [current]
-  - question: A1.2-MD
-    label: Github Login
-    fer: https://w3id.org/np/RAev60yLKJrodAbXI5cKPXMQ4GruzuEVe9bkFPu4OUQR0/GithubLogin
-    declarations: [https://w3id.org/np/RAvwbs3skeMb9wCYfaVagKVL0EowtvStqds8o7gnR6aAQ]
+  - question: fip:FIP-Question-A1.2-MD
+    resource: https://w3id.org/np/RAev60yLKJrodAbXI5cKPXMQ4GruzuEVe9bkFPu4OUQR0/GithubLogin
     why: outside the platform
-    status: [current]
-  - question: A1.2-MD
-    label: "ORCID-AAI | Open Researcher and Contributor ID AAI service"
-    fer: https://w3id.org/np/RAncf2hj1w4rywAclhA_R0vx54K-OJNGdUjyeycfWF6i0#ORCID-AAI
-    declarations: [https://w3id.org/np/RAv4dhbDLP3GGSVbwecoZ4H_pSvAqq7IeM4XIjFSKbAy8]
+  - question: fip:FIP-Question-A1.2-MD
+    resource: https://w3id.org/np/RAncf2hj1w4rywAclhA_R0vx54K-OJNGdUjyeycfWF6i0#ORCID-AAI
     why: outside the platform (platform ORCID sign-in is write access only)
-    status: [current]
-  - question: A2-metadata-preservation-policy
-    label: "ZMPP | Zenodo metadata preservation policy"
-    fer: https://w3id.org/np/RAkz7MWhq2kOVFnmFG45BasszmWpp9IIsoNbowfxPplvA#ZMPP
-    declarations: [https://w3id.org/np/RATwwjCQ_uZ2kQMhno0RNQoQTQe1QLV1butZq59zl93ro]
+  - question: fip:FIP-Question-A2-metadata-preservation-policy
+    resource: https://w3id.org/np/RAkz7MWhq2kOVFnmFG45BasszmWpp9IIsoNbowfxPplvA#ZMPP
     why: outside the platform
-    status: [current]
-  - question: F2
-    label: DataCite Metadata Scheme
-    fer: http://purl.org/np/RAko0U2Q8boW-drM8t11DcbX6Ixu2mcSQf-2BrM07geIQ#datacite_metadata_scheme
-    declarations: [https://w3id.org/np/RAe_1u9PZOYvLsq2gM0l2KMvf8F8R-iBH5UOrEqCpmbLA]
+  - question: fip:FIP-Question-F2
+    resource: http://purl.org/np/RAko0U2Q8boW-drM8t11DcbX6Ixu2mcSQf-2BrM07geIQ#datacite_metadata_scheme
     why: outside the platform
-    status: [current]
-  - question: F4-MD
-    label: "DataCite Repository | DataCite"
-    fer: https://doi.org/10.25504/FAIRsharing.yknezb
-    declarations: [https://w3id.org/np/RADwe9d2naB-faZGND7PxUeFurVUUdmMmsCcsxk1OyTSE]
+  - question: fip:FIP-Question-F4-MD
+    resource: https://doi.org/10.25504/FAIRsharing.yknezb
     why: outside the platform
-    status: [current]
-  - question: I1-D
-    label: "JSON-LD | JavaScript Object Notation for Linking Data"
-    fer: http://purl.org/np/RAQKjgd7Ug9xSo4J0REW_AHGOJyaF9-ydj60nunqQ0qVg#JSON-LD
-    declarations: [https://w3id.org/np/RAJgWbcrt9ZRbXCx1FFXi2VvluSA0f5ysMtKUt5T__VZc]
+  - question: fip:FIP-Question-I1-D
+    resource: http://purl.org/np/RAQKjgd7Ug9xSo4J0REW_AHGOJyaF9-ydj60nunqQ0qVg#JSON-LD
     why: outside the platform
-    status: [current]
-  - question: I1-D
-    label: Turtle Format
-    fer: http://purl.org/np/RAcAe-ljg14EaVYyTAMCtNltLR8DW8Bqr3W3Z6f3SmTvM#Turtle
-    declarations: [https://w3id.org/np/RA1q-phhNSmBSMm6DQ_62qgRG6eY4uGfT7CLiJVd6FK9w]
+  - question: fip:FIP-Question-I1-D
+    resource: http://purl.org/np/RAcAe-ljg14EaVYyTAMCtNltLR8DW8Bqr3W3Z6f3SmTvM#Turtle
     why: outside the platform
-    status: [current]
-  - question: I1-D
-    label: "RDF | Resource Description Framework"
-    fer: http://purl.org/np/RAutRQwoS4d5eLq7eBV1xsnWZ2spDYH4xfhhRzOxSZdhs#RDF
-    declarations: [https://w3id.org/np/RAs1rWJVmDatHZ_dq4v7GntVhjbBoTQd_uhGtPC8awIL4]
+  - question: fip:FIP-Question-I1-D
+    resource: http://purl.org/np/RAutRQwoS4d5eLq7eBV1xsnWZ2spDYH4xfhhRzOxSZdhs#RDF
     why: outside the platform
-    status: [current]
-  - question: I1-D
-    label: "JSON | JavaScript Object Notation"
-    fer: http://purl.org/np/RAypIT9C-q0n_Y2tOPqCOM19ETJNWdvNI40rVF11AMoiw#JSON
-    declarations: [https://w3id.org/np/RAnYZt7i98c7yjmWHjoObPBAkSlBGa6YG75kTLRQng24o]
+  - question: fip:FIP-Question-I1-D
+    resource: http://purl.org/np/RAypIT9C-q0n_Y2tOPqCOM19ETJNWdvNI40rVF11AMoiw#JSON
     why: outside the platform
-    status: [current]
-  - question: I1-MD
-    label: "JSON | JavaScript Object Notation"
-    fer: http://purl.org/np/RAypIT9C-q0n_Y2tOPqCOM19ETJNWdvNI40rVF11AMoiw#JSON
-    declarations: [https://w3id.org/np/RAisaG3JPvqgLDe75pC8Q4UxdsNoK-4sluH7H4ljqLMw4]
+  - question: fip:FIP-Question-I1-MD
+    resource: http://purl.org/np/RAypIT9C-q0n_Y2tOPqCOM19ETJNWdvNI40rVF11AMoiw#JSON
     why: outside the platform
-    status: [current]
-  - question: I2-D
-    label: "NCIt|National Cancer Institute Thesaurus"
-    fer: http://purl.org/np/RAPqwCxwS40FF464D0fQd5t-eAe0Ye7DJj9Vr6U1IZ6N8#NCIt
-    declarations: [https://w3id.org/np/RAWERqwLebk7fMGnnjCJV4MJeq2K3_UL5Xi3nb37B_3eg]
+  - question: fip:FIP-Question-I2-D
+    resource: http://purl.org/np/RAPqwCxwS40FF464D0fQd5t-eAe0Ye7DJj9Vr6U1IZ6N8#NCIt
     why: outside the platform
-    status: [current]
-  - question: I2-D
-    label: "Gene Ontology | GO"
-    fer: https://doi.org/10.25504/FAIRsharing.6xq0ee
-    declarations: [https://w3id.org/np/RAS3Q0M7zymoyldQEtVn7iaCQuCWFWxItCWHrIWxG0PcI]
+  - question: fip:FIP-Question-I2-D
+    resource: https://doi.org/10.25504/FAIRsharing.6xq0ee
     why: outside the platform
-    status: [current]
-  - question: I2-D
-    label: "The bioscientific data analysis and management ontology | EDAM"
-    fer: https://doi.org/10.25504/FAIRsharing.a6r7zs
-    declarations: [https://w3id.org/np/RAzgu66fuI_72T2sED9xFdH5KdeYcnEm8BN3Vq8l-m2dw]
+  - question: fip:FIP-Question-I2-D
+    resource: https://doi.org/10.25504/FAIRsharing.a6r7zs
     why: outside the platform
-    status: [current]
-  - question: I2-D
-    label: "IAOPO | Initial Adverse Outcome Pathway ontology"
-    fer: https://w3id.org/np/RA0DJs53g4suaKVxKKZtyT9391GI9tohZ_6ZAqUo-_OLI#IAOPO
-    declarations: [https://w3id.org/np/RAWyMEZ9wn2qagePNpcNZxB-pR6QivvCTJ-l9FPingahE]
+  - question: fip:FIP-Question-I2-D
+    resource: https://w3id.org/np/RA0DJs53g4suaKVxKKZtyT9391GI9tohZ_6ZAqUo-_OLI#IAOPO
     why: outside the platform
-    status: [current]
-  - question: I2-D
-    label: "NCBI Taxonomy | National Center for Biotechnology Information Taxonomy"
-    fer: https://w3id.org/np/RAPNgQSBTCvTZFkscxMdUvcCqTWMQN-icClHjdRNOQMPw#NCBI-Taxonomy
-    declarations: [https://w3id.org/np/RAT-SzAhFixxE6neCT6HyJ39s1CbWDc8toMKDotzIk9BA]
+  - question: fip:FIP-Question-I2-D
+    resource: https://w3id.org/np/RAPNgQSBTCvTZFkscxMdUvcCqTWMQN-icClHjdRNOQMPw#NCBI-Taxonomy
     why: outside the platform
-    status: [current]
-  - question: I2-MD
-    label: "DataCite Appendix 1: Controlled List Definitions"
-    fer: https://w3id.org/np/RAaPPAH6FI8lP5Nhd2XqG6F7FFiY22a9zuNquPZXkIl0k/DataCiteVoc
-    declarations: [https://w3id.org/np/RAORvAYutzT03DalFIL_mXJZsYs2msZsxZpJ5rNOEz3Ak]
+  - question: fip:FIP-Question-I2-MD
+    resource: https://w3id.org/np/RAaPPAH6FI8lP5Nhd2XqG6F7FFiY22a9zuNquPZXkIl0k/DataCiteVoc
     why: outside the platform
-    status: [current]
-  - question: I3-D
-    label: "IAOPO | Initial Adverse Outcome Pathway ontology"
-    fer: https://w3id.org/np/RA0DJs53g4suaKVxKKZtyT9391GI9tohZ_6ZAqUo-_OLI#IAOPO
-    declarations: [https://w3id.org/np/RA2q8JqPdhXeUu_ehOKkoSO2BGSbGXSPv1AvdbCTIYJB4]
+  - question: fip:FIP-Question-I3-D
+    resource: https://w3id.org/np/RA0DJs53g4suaKVxKKZtyT9391GI9tohZ_6ZAqUo-_OLI#IAOPO
     why: outside the platform
-    status: [current]
-  - question: I3-MD
-    label: DataCite Metadata Scheme
-    fer: http://purl.org/np/RAko0U2Q8boW-drM8t11DcbX6Ixu2mcSQf-2BrM07geIQ#datacite_metadata_scheme
-    declarations: [https://w3id.org/np/RAcIxOzda_DexHymty2bKdYhJyWYax2BbFGKB9kQwXJJ8]
+  - question: fip:FIP-Question-I3-MD
+    resource: http://purl.org/np/RAko0U2Q8boW-drM8t11DcbX6Ixu2mcSQf-2BrM07geIQ#datacite_metadata_scheme
     why: outside the platform
-    status: [current]
-  - question: I3-MD
-    label: "PROV-O | W3C PROV Ontology"
-    fer: http://purl.org/np/RAnkRRbkigfQpL2ERK1jVqwA9Brwu1GcORfTbfQMWHfC4#PROV-O
-    declarations: [https://w3id.org/np/RAuYbyNVdmMPaLHlcWI_A1OB55f-5He4Ni0Hjw-op-_jk]
+  - question: fip:FIP-Question-I3-MD
+    resource: http://purl.org/np/RAnkRRbkigfQpL2ERK1jVqwA9Brwu1GcORfTbfQMWHfC4#PROV-O
     why: outside the platform
-    status: [current]
-  - question: R1.1-MD
-    label: "CC BY 4.0 | Attribution 4.0 International"
-    fer: http://purl.org/np/RAQ__sGdY_Qc7l1O_zmn4nr-pMBOxKU04Ur9s998rS6Fc#CC-BY-4.0
-    declarations: [https://w3id.org/np/RA9nsE7Rdo42Xnc4WJstxnneDNDQMGBUGR4NTcNMwhQvE]
+  - question: fip:FIP-Question-R1.1-MD
+    resource: http://purl.org/np/RAQ__sGdY_Qc7l1O_zmn4nr-pMBOxKU04Ur9s998rS6Fc#CC-BY-4.0
     why: outside the platform
-    status: [current]
-  - question: R1.2-D
-    label: DataCite Metadata Scheme
-    fer: http://purl.org/np/RAko0U2Q8boW-drM8t11DcbX6Ixu2mcSQf-2BrM07geIQ#datacite_metadata_scheme
-    declarations: [https://w3id.org/np/RA3WfYDZBH9o0-TVt5wgT90gqXxW-FZXvAFvfLuvqXRGc]
+  - question: fip:FIP-Question-R1.2-D
+    resource: http://purl.org/np/RAko0U2Q8boW-drM8t11DcbX6Ixu2mcSQf-2BrM07geIQ#datacite_metadata_scheme
     why: outside the platform
-    status: [current]
-  - question: R1.2-D
-    label: "PROV-O | W3C PROV Ontology"
-    fer: http://purl.org/np/RAnkRRbkigfQpL2ERK1jVqwA9Brwu1GcORfTbfQMWHfC4#PROV-O
-    declarations: [https://w3id.org/np/RAK7UqX4XpgqTRlVwoVY_QfzIf3zV7eHSXZ9LTLx8PeB4]
+  - question: fip:FIP-Question-R1.2-D
+    resource: http://purl.org/np/RAnkRRbkigfQpL2ERK1jVqwA9Brwu1GcORfTbfQMWHfC4#PROV-O
     why: outside the platform
-    status: [current]
-  - question: R1.2-D
-    label: "ToxTemp: A Standardized Framework and Database for Documenting and Assessing Readiness of In Vitro Test Methods"
-    fer: https://w3id.org/np/RABXCF58P5ZJ6B0IBDUXa-32f6n3jDbrs0Z3ZK5hq1w8Y#ToxTemp
-    declarations: [https://w3id.org/np/RA31H2setMYE2wovxsavMspS0dJINQYDxPwo12MQaxjBk]
+  - question: fip:FIP-Question-R1.2-D
+    resource: https://w3id.org/np/RABXCF58P5ZJ6B0IBDUXa-32f6n3jDbrs0Z3ZK5hq1w8Y#ToxTemp
     why: outside the platform
-    status: [current]
-  - question: R1.2-MD
-    label: DataCite Metadata Scheme
-    fer: http://purl.org/np/RAko0U2Q8boW-drM8t11DcbX6Ixu2mcSQf-2BrM07geIQ#datacite_metadata_scheme
-    declarations: [https://w3id.org/np/RADGrIqj2p7cb-HafJ8TPfJnFeRdXmG_LRmJOX1jko59M]
+  - question: fip:FIP-Question-R1.2-MD
+    resource: http://purl.org/np/RAko0U2Q8boW-drM8t11DcbX6Ixu2mcSQf-2BrM07geIQ#datacite_metadata_scheme
     why: outside the platform
-    status: [current]
-  - question: R1.2-MD
-    label: "PROV-O | W3C PROV Ontology"
-    fer: http://purl.org/np/RAnkRRbkigfQpL2ERK1jVqwA9Brwu1GcORfTbfQMWHfC4#PROV-O
-    declarations: [https://w3id.org/np/RAvMdAoyhNeScMUSyjz-eyDcSl7SC_MW6emidGediKi48]
+  - question: fip:FIP-Question-R1.2-MD
+    resource: http://purl.org/np/RAnkRRbkigfQpL2ERK1jVqwA9Brwu1GcORfTbfQMWHfC4#PROV-O
     why: outside the platform
-    status: [current]
 
 unmapped: []
