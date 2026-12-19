@@ -849,6 +849,94 @@ features:
     code: [linkeddata/launch/tools.py:12, linkeddata/model/v1/profiles/Tool/0.1-DRAFT/Tool.ttl:16-30]
     implements: []
     declarations: []
+  - id: record_identifiers
+    label: Addresses of linked records
+    class: [FER]
+    where: "Links to other records in HTML and Markdown, @id in JSON-LD and the API, IRIs in Turtle, N-Triples and the dump"
+    code: [app.py:951-955, linkeddata/pages.py:552-555, templates/records/_outline.html:3-11, templates/records/_outline.html:68, templates/records/page.html:46, templates/records/page.html:54, templates/records/page.html:66-70, templates/data/data_details.html:619, templates/data/data_details.html:1073-1076, templates/base.html:14, templates/base.html:388-395, app.py:137-153, linkeddata/pages.py:965-972, app.py:1083-1089, app.py:1099-1100, linkeddata/pages.py:117, linkeddata/pages.py:158-159, linkeddata/pages.py:166-169, linkeddata/pages.py:186, linkeddata/documents.py:49-65, linkeddata/documents.py:119-130, app.py:1046-1050, app.py:1129-1146, routes/records_api.py:44-54, routes/records_api.py:533-549, routes/records_api.py:602-639, routes/records_api.py:642-654, routes/records_api.py:694-716, routes/records_api.py:843-853, linkeddata/documents.py:137-155, database/records.py:467-496, evals/agent_ready/run.py:92-98, evals/agent_ready/run.py:113-124, evals/agent_ready/run.py:216, evals/agent_ready/run.py:464]
+    principles: [F1, I3]
+    questions: [o01-tools-of-provider, o02-methods-of-supplier, o03-datasets-of-case-study, o04-tools-of-maintainer, o05-people-of-organization, o08-datasets-of-creator, o09-training-of-tool, o10-datasets-of-grant, m01-providers-of-case-study-tools, m02-suppliers-of-case-study-methods, m03-creators-of-case-study-data, m04-funders-of-case-study-data, m05-compounds-of-case-study-data, m06-datasets-of-compound, m07-methods-of-case-study-data, m08-citations-of-provider-tools, m09-model-people-of-organization, m10-provider-tools-of-case-study, m11-case-study-data-of-method, m12-grants-of-creator-data]
+    alternatives: [api_search, sitemap, api, api_filters, api_dump, link_header, llms]
+    elsewhere: ["page_html listing filters (/grants?funder=<IRI>)", page_html listing pages, address slugs, run.py name fallback]
+    implements: []
+    declarations: []
+  - id: qualified_relations
+    label: Qualified relations between records
+    class: [FER]
+    where: "The property of each link between records: RDF predicates, JSON-LD keys, API filter and facet names, field labels on pages"
+    code: [linkeddata/pages.py:81-119, templates/records/_outline.html:13-27, templates/records/_outline.html:42-54, templates/records/_outline.html:65, linkeddata/pages.py:154-179, linkeddata/pages.py:641-675, templates/tools/tool.html:53-95, templates/tools/tool.html:313-321, linkeddata/pages.py:678-696, templates/methods/method.html:63-64, templates/methods/method.html:102-104, linkeddata/pages.py:822-852, templates/data/data_details.html:308-392, templates/data/data_details.html:1073-1076, templates/models/model.html:138-143, templates/records/listing.html:22, linkeddata/launch/tools.py:51-58, linkeddata/launch/methods.py:69-71, linkeddata/parsers/biostudies.py:222-227, routes/records_api.py:580-587, routes/records_api.py:642-654, linkeddata/schemas.py:129-143, linkeddata/documents.py:16-23]
+    principles: [I3]
+    questions: [o01-tools-of-provider, o02-methods-of-supplier, o03-datasets-of-case-study, o04-tools-of-maintainer, o05-people-of-organization, o06-datasets-about-aop, o08-datasets-of-creator, o09-training-of-tool, o10-datasets-of-grant, m01-providers-of-case-study-tools, m02-suppliers-of-case-study-methods, m03-creators-of-case-study-data, m04-funders-of-case-study-data, m05-compounds-of-case-study-data, m06-datasets-of-compound, m07-methods-of-case-study-data, m08-citations-of-provider-tools, m09-model-people-of-organization, m10-provider-tools-of-case-study, m11-case-study-data-of-method, m12-grants-of-creator-data]
+    alternatives: [record_types, openapi, api_shapes, well_known]
+    elsewhere: [address paths, free text in descriptions]
+    implements: []
+    declarations: []
+  - id: record_types
+    label: Types of records
+    class: [FER]
+    where: "rdf:type and @type of records and linked records, Link rel=type, kind badges on pages"
+    code: [database/records.py:264-283, linkeddata/documents.py:55-60, linkeddata/documents.py:87-104, linkeddata/pages.py:51-53, linkeddata/pages.py:85, linkeddata/pages.py:136, linkeddata/pages.py:158-159, linkeddata/pages.py:314, templates/records/_outline.html:33, templates/records/_outline.html:68, templates/records/page.html:54, app.py:1083, routes/records_api.py:548, routes/records_api.py:631-637, routes/records_api.py:951-956, app.py:507-508, app.py:994]
+    principles: [I1, I2]
+    questions: [o01-tools-of-provider, o02-methods-of-supplier, o03-datasets-of-case-study, o04-tools-of-maintainer, o05-people-of-organization, o06-datasets-about-aop, o07-models, o08-datasets-of-creator, o09-training-of-tool, o10-datasets-of-grant, m01-providers-of-case-study-tools, m02-suppliers-of-case-study-methods, m03-creators-of-case-study-data, m04-funders-of-case-study-data, m05-compounds-of-case-study-data, m06-datasets-of-compound, m07-methods-of-case-study-data, m08-citations-of-provider-tools, m10-provider-tools-of-case-study, m11-case-study-data-of-method, m12-grants-of-creator-data]
+    alternatives: [api, openapi, api_shapes, conforms_to, sitemap, api_search, rocrate]
+    elsewhere: [address paths (kind segment), page_html (per-kind layouts and titles)]
+    implements: []
+    declarations: []
+  - id: linked_labels
+    label: Names next to links
+    class: [FER, AER]
+    where: "The name of a linked record next to its link: HTML and Markdown pages, JSON-LD of records (not of /api/<kind> listings)"
+    code: [database/records.py:264-283, linkeddata/documents.py:49-65, routes/records_api.py:44-54, routes/records_api.py:714, linkeddata/documents.py:119-130, app.py:1129-1146, routes/records_api.py:620-621, linkeddata/pages.py:142-151, database/records.py:99-109, linkeddata/pages.py:117, linkeddata/pages.py:166-169, templates/records/_outline.html:5, templates/records/_outline.html:68, templates/records/page.html:46, templates/records/page.html:54, templates/records/page.html:66-69, linkeddata/pages.py:663, linkeddata/pages.py:674-675, linkeddata/pages.py:690, linkeddata/pages.py:696, linkeddata/pages.py:829-842, templates/base.html:388-395, database/records.py:477-492, linkeddata/crates.py:51-65, routes/records_api.py:890-898]
+    principles: [I2]
+    questions: [m01-providers-of-case-study-tools, m02-suppliers-of-case-study-methods, m03-creators-of-case-study-data, m04-funders-of-case-study-data, m05-compounds-of-case-study-data, m07-methods-of-case-study-data, m08-citations-of-provider-tools, m10-provider-tools-of-case-study, m11-case-study-data-of-method, m12-grants-of-creator-data]
+    alternatives: [api_search, api, api_dump, rocrate, openapi]
+    elsewhere: ["page_html (target page, listing pages)", address slugs]
+    implements: []
+    declarations: []
+  - id: backlinks
+    label: Reverse links
+    class: [FER, AER]
+    where: "'Named on other records' on pages of people, organisations, grants, publications, training and vocabularies (HTML only)"
+    code: [linkeddata/pages.py:122-139, database/records.py:375-381, linkeddata/pages.py:150, templates/records/_outline.html:56-79, templates/records/record.html:24, app.py:974-995, linkeddata/pages.py:301-316, linkeddata/pages.py:369, templates/records/page.html:50-58, linkeddata/pages.py:154-189, linkeddata/documents.py:125-130, routes/records_api.py:343]
+    principles: [I3]
+    questions: [o01-tools-of-provider, o02-methods-of-supplier, o04-tools-of-maintainer, o05-people-of-organization, o10-datasets-of-grant, m08-citations-of-provider-tools, m09-model-people-of-organization, m10-provider-tools-of-case-study]
+    alternatives: [api_filters, api, api_dump, qualified_relations, api_facets]
+    elsewhere: [page_html listing filters]
+    implements: []
+    declarations: []
+  - id: case_study_structure
+    label: Case-study structure
+    class: [FER]
+    where: "The tree of case study, regulatory questions and steps, and the tools, methods, data and models in them (hasPart, step, tool, supply)"
+    code: [linkeddata/launch/casestudies.py:30-41, linkeddata/launch/casestudies.py:59-64, linkeddata/launch/casestudies.py:83-123, linkeddata/launch/casestudies.py:144, linkeddata/launch/casestudies.py:164-174, database/records.py:211-248, app.py:617-655, templates/case_studies/casestudy.html:7-15, linkeddata/pages.py:959-962, linkeddata/pages.py:634-638, linkeddata/pages.py:699-752, linkeddata/pages.py:918-944, linkeddata/pages.py:980-1002, templates/data/data_details.html:1073-1076, templates/data/data.html:118-119, linkeddata/launch/tools.py:51-58, linkeddata/launch/methods.py:69-71, linkeddata/parsers/biostudies.py:222-227, linkeddata/parsers/__init__.py:23-30]
+    principles: [I3]
+    questions: [o03-datasets-of-case-study, m01-providers-of-case-study-tools, m02-suppliers-of-case-study-methods, m03-creators-of-case-study-data, m04-funders-of-case-study-data, m05-compounds-of-case-study-data, m07-methods-of-case-study-data, m10-provider-tools-of-case-study, m11-case-study-data-of-method]
+    alternatives: [qualified_relations, api_filters, record_identifiers, api_dump]
+    elsewhere: ["page_html (tool icons, method question, data case-study buttons, case_study filter)", dataset PropertyValue parts 'Case study' and 'Regulatory Question' (25 url links)]
+    implements: []
+    declarations: []
+  - id: api_index
+    label: API index
+    class: [AER]
+    where: "GET /api: kinds, search, an example record, OpenAPI, dump, shapes, catalogue and llms.txt"
+    code: [routes/records_api.py:522-530, linkeddata/pages.py:233-255, routes/records_api.py:430-445, routes/records_api.py:67-85, routes/records_api.py:989, routes/records_api.py:1011-1023, linkeddata/pages.py:192-196, linkeddata/pages.py:258-282, templates/base.html:365-368, app.py:1178-1192, app.py:1203-1214, evals/agent_ready/run.py:146]
+    principles: []
+    questions: []
+    alternatives: [llms, openapi, well_known, link_header, agent_line, markdown, api]
+    elsewhere: []
+    implements: []
+    declarations: []
+  - id: api_filters
+    label: API filters
+    class: [FER, AER]
+    where: "GET /api/<kind>?<field>=<value>, also on facets and kind listings, and the same fields on the /tools, /methods, /data and generic HTML listings"
+    code: [routes/records_api.py:559-577, routes/records_api.py:580-587, routes/records_api.py:602-639, routes/records_api.py:642-654, database/records.py:400-408, database/records.py:452-464, database/records.py:301-342, routes/records_api.py:921-949, linkeddata/schemas.py:129-143, routes/records_api.py:67-85, app.py:1019-1025, linkeddata/pages.py:417-440, linkeddata/pages.py:737-772, templates/records/listing.html:20-31]
+    principles: [F4]
+    questions: [o01-tools-of-provider, o03-datasets-of-case-study, o08-datasets-of-creator, o09-training-of-tool, m01-providers-of-case-study-tools, m02-suppliers-of-case-study-methods, m03-creators-of-case-study-data, m04-funders-of-case-study-data, m05-compounds-of-case-study-data, m07-methods-of-case-study-data, m09-model-people-of-organization, m10-provider-tools-of-case-study, m11-case-study-data-of-method, m12-grants-of-creator-data]
+    alternatives: [api, api_dump, api_facets, backlinks, api_search]
+    elsewhere: ["page_html catalogue filters (stage, reg_q, case_study on /tools, /methods, /data)"]
+    implements: []
+    declarations: []
 
 conditions:
   full: []
@@ -869,6 +957,14 @@ proposed:
   no_provenance: [provenance, source_links]
   no_conforms_to: [conforms_to, profiles]
   no_rocrate: [rocrate]
+  no_record_identifiers: [record_identifiers]
+  no_qualified_relations: [qualified_relations]
+  no_record_types: [record_types]
+  no_linked_labels: [linked_labels]
+  no_backlinks: [backlinks]
+  no_case_study_structure: [case_study_structure]
+  no_api_index: [api_index]
+  no_api_filters: [api_filters]
 
 kept:
   - question: fip:FIP-Question-A1.1-D
