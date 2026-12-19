@@ -166,13 +166,19 @@ def accepted(path: str, accept: str | None, removed: set[str]) -> str | None:
 
 
 def shown(body: str, media: str, removed: set[str]) -> str:
-    """Return a body without the parts a condition removes from the HTML pages."""
+    """Return a body without the parts a condition removes from the pages, in HTML and in Markdown."""
+    if "markdown" in media:
+        if "agent_line" in removed:
+            body = re.sub(r"^Agents and scripts:.*\n?", "", body, flags=re.M)
+        if "api" in removed:
+            body = re.sub(r"\[[^\]]*\]\(<?[^)>\s]*/api/[^)>\s]*>?\)|<[^>\s]*/api/[^>\s]*>", "", body)
+        return body
     if "html" not in media:
         return body
     if "jsonld_embed" in removed:
         body = re.sub(r'<script[^>]*type="application/ld\+json"[^>]*>.*?</script>', "", body, flags=re.S)
     if "agent_line" in removed:
-        body = re.sub(r'<p[^>]*id="agents".*?</p>', "", body, flags=re.S)
+        body = re.sub(r'<(p|div)[^>]*id="agents".*?</\1>', "", body, flags=re.S)
     if "alternates" in removed or "markdown" in removed:
         body = re.sub(r'<link[^>]*rel="(alternate|describedby)"[^>]*>', "", body)
     if "api" in removed:
