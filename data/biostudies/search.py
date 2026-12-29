@@ -151,7 +151,8 @@ class BioStudiesExtractor:
 
     def _pick_rocrate_file(self, files: list[dict]) -> dict | None:
         """
-        Return the first file dict whose name/path contains 'rocrate' (case-insensitive).
+        Return the first file dict whose name/path contains 'rocrate' (case-insensitive)
+        or is a crate's own 'ro-crate-metadata.json'.
         Preference order:
         1) files where exists_check.exists is True (if exists_check present)
         2) otherwise first match
@@ -165,7 +166,11 @@ class BioStudiesExtractor:
             return str(f.get("name") or f.get("path") or "").lower()
 
         # All matches by name/path
-        matches = [f for f in files if "rocrate" in fname(f)]
+        matches = [
+            f
+            for f in files
+            if "rocrate" in fname(f) or fname(f).endswith("ro-crate-metadata.json")
+        ]
         if not matches:
             return None
 
@@ -830,7 +835,7 @@ class BioStudiesExtractor:
             if section:
                 _add_links(section.get("links"))
 
-            # pick ro-crate link from available files -> requires filename to contain "rocrate"
+            # pick ro-crate link from available files -> "rocrate" in the name, or ro-crate-metadata.json
             rocrate = self._pick_rocrate_file(metadata.get("files", []))
             metadata["rocrate_file"] = (
                 rocrate  # full dict (name/path/url/size/exists_check...)
